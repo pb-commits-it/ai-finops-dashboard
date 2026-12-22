@@ -9,6 +9,7 @@ uv run --locked mypy
 python3 scripts/check_workflows.py
 uv run --locked pytest
 uv run --locked ai-finops controls --check >/dev/null
+uv run --locked ai-finops sample --check >/dev/null
 if [ ! -d node_modules ]; then
   npm ci --ignore-scripts --no-audit --no-fund
 fi

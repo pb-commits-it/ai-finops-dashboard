@@ -1,0 +1,3 @@
+data: {"choices":[{"delta":{"content":"synthetic-sample"},"finish_reason":"stop","index":0}],"id":"sample-mid-12b-S-0019-s2","object":"chat.completion.chunk","usage":{"completion_tokens":135,"prompt_tokens":3150,"total_tokens":3285}}
+
+data: [DONE]

@@ -1,0 +1,1 @@
+{"events":[{"kind":"request","sequence":0,"source":{"file":"bodies/4b34863d8784cea669e5632c6cc7e0e973ffceb05876d9c5a4c7f57de82e38f0.json"},"state":"example"},{"kind":"result","sequence":1,"source":{"file":"traces/09a2ca1dd0402c7b2b4217d6f5b3f00eb6d31bac944a00eaa889b66acc75181e.json"},"state":"example"}],"schema":"field.trace.v1"}
