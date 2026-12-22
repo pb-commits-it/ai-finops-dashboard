@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://field.drbee.me/schemas/finops.sources.v1.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "upstream_repo",
+    "inspected_head_commit",
+    "bundle_source_commit",
+    "comparison_sha256",
+    "fixture_manifest_sha256",
+    "policy_sha256",
+    "walkthrough_manifest_sha256",
+    "public_base_url",
+    "subject_bundles"
+  ],
+  "properties": {
+    "schema": { "const": "finops.sources.v1" },
+    "upstream_repo": { "const": "pb-commits-it/shadow-replay-harness" },
+    "inspected_head_commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "bundle_source_commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "comparison_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "fixture_manifest_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "policy_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "walkthrough_manifest_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "public_base_url": { "const": "/support/shadow-replay-harness" },
+    "subject_bundles": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["model_id", "manifest_sha256", "manifest_url", "release_url"],
+        "properties": {
+          "model_id": { "type": "string", "minLength": 1 },
+          "manifest_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "manifest_url": { "type": "string", "pattern": "^/support/shadow-replay-harness/" },
+          "release_url": { "type": "string", "pattern": "^/support/shadow-replay-harness/" }
+        }
+      }
+    }
+  }
+}
