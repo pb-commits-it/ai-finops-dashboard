@@ -1,0 +1,26 @@
+{
+  "schema": "finops.projection-receipt.v1",
+  "ledger_path": "samples/finops-sample-v1/finops.ledger.v1.json",
+  "ledger_sha256": "358d4c2eab4b24ae2efd6023565e15c3fc5af87e545c34ea8c27ce36ce92c89f",
+  "ledger_bytes": 94739,
+  "tariffs_sha256": "918d3dd13947ce1d4b048300fef4d12c3a9b5ff2ad5222b04677c6b4d6cca689",
+  "source_manifests": [
+    {
+      "model_id": "sample-small-8b (synthetic)",
+      "manifest_sha256": "e1ce2e17bad345cc5a5d5c71b430e552cb8313da3f920748a68a7b48cb16a432",
+      "recorded": false
+    },
+    {
+      "model_id": "sample-mid-12b (synthetic)",
+      "manifest_sha256": "cfe583a94869a31820f8689b156c4c5810faeced211f3533b71183c23b65a193",
+      "recorded": false
+    },
+    {
+      "model_id": "sample-large-14b (synthetic)",
+      "manifest_sha256": "197b9b2629e069a3087754b1b6a5cb4c4196e7d8b6a78764320b8f4cafb549be",
+      "recorded": false
+    }
+  ],
+  "total_tickets_per_model": 24,
+  "total_sse_bodies": 144
+}

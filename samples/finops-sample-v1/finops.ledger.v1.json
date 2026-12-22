@@ -1,0 +1,3284 @@
+{
+  "schema": "finops.ledger.v1",
+  "method": "finops.method.v1",
+  "ledger_kind": "standalone_sample",
+  "recorded": false,
+  "synthetic": true,
+  "fictional_client": true,
+  "banner_label": "Sample data · standalone fallback (field.example-run.v1 · 24 synthetic tickets · not a recorded model run)",
+  "project": {
+    "number": 9,
+    "slug": "ai-finops-dashboard",
+    "repo": "pb-commits-it/ai-finops-dashboard",
+    "route": "/support/ai-finops-dashboard/",
+    "client": "Cotter & Key",
+    "engagement": "Engagement A · Cotter & Key"
+  },
+  "hardware": "one 12 GB RTX 5070",
+  "policy": {
+    "id": "support-policy.v1",
+    "sha256": "26c4399f7ccf2b47cc7e509ffcc37d9e20f37888f7af7b194c0b23a68373f195",
+    "threshold_cents": 50000,
+    "threshold_display": "$500.00"
+  },
+  "upstream_p10": null,
+  "sample_pack": {
+    "pack_id": "finops-sample-v1",
+    "envelope_schema": "field.example-run.v1",
+    "walkthrough_source_sha256": "abdbb142a0a642b11e380a667a11d1d732bf5182f68159aadcb8095eae85dddd",
+    "ticket_count": 24
+  },
+  "provenance_contract": {
+    "classes": [
+      "measured",
+      "published_tariff",
+      "scenario_parameter"
+    ],
+    "energy_provenance": "scenario_parameter",
+    "cloud_api_counterfactual": "list_price_token_equivalent"
+  },
+  "tariffs_sha256": "918d3dd13947ce1d4b048300fef4d12c3a9b5ff2ad5222b04677c6b4d6cca689",
+  "defaults": {
+    "daily_tickets": 100,
+    "operating_days_per_year": 365,
+    "human_wage_usd_per_hr": 36.0,
+    "human_handle_minutes": 8.0,
+    "approval_review_minutes": 1.5,
+    "unattended_remediation_usd": 65.0,
+    "gpu_tdp_watts": 250,
+    "electricity_usd_per_kwh": 0.14,
+    "gpu_capex_usd": 549.0,
+    "gpu_amortization_months": 36,
+    "gpu_amort_usd_per_active_hr": 0.12,
+    "gate_under_500": false
+  },
+  "models": [
+    {
+      "model_id": "sample-small-8b (synthetic)",
+      "manifest_sha256": "e1ce2e17bad345cc5a5d5c71b430e552cb8313da3f920748a68a7b48cb16a432",
+      "short_sha": "e1ce2e17bad3",
+      "recorded_at": null,
+      "quantization": null,
+      "engine_build": "deterministic-sample",
+      "context_limit": 8192,
+      "output_limit": 1024,
+      "peak_vram_mib": null,
+      "peak_vram_bytes": null,
+      "ticket_count": 24,
+      "requests_count": 48,
+      "steps_per_ticket": 2.0,
+      "prompt_tokens": 139200,
+      "completion_tokens": 3840,
+      "total_engine_tokens": 143040,
+      "step1_prompt_tokens": 31200,
+      "loop_prompt_tokens": 108000,
+      "loop_prompt_share_pct": 77.6,
+      "prompt_share_pct": 97.3,
+      "wall_seconds": 37.8,
+      "model_seconds": 37.8,
+      "model_seconds_exact": 37.8,
+      "total_step_ns": 37800000000,
+      "overhead_seconds": 0.0,
+      "tokens_per_second": 101.6,
+      "resolved_correctly": 10,
+      "resolved_rate_pct": 41.7,
+      "unresolved_count": 14,
+      "handed_to_person": 6,
+      "wrong_action": 8,
+      "would_post_unattended": 6,
+      "would_wait_for_person": 2,
+      "missed_count": 3,
+      "unattended_proposed_credit_usd": 1080.0,
+      "unattended_proposed_return_count": 0,
+      "tokens_per_attempt": 5960,
+      "tokens_per_resolved": 14304,
+      "gpu_sec_per_attempt": 1.57,
+      "gpu_sec_per_resolved": 3.78,
+      "energy_recorded": [],
+      "buckets": {
+        "correct_reply_only": 3,
+        "correct_auto_write": 3,
+        "correct_held_write": 1,
+        "correct_escalate": 3,
+        "unnecessary_escalate": 3,
+        "missed": 3,
+        "wrong_held_500": 2,
+        "wrong_unattended": 6
+      },
+      "intervals_95": {
+        "resolved_rate": {
+          "rate": 0.416667,
+          "lower_95": 0.217391,
+          "upper_95": 0.625,
+          "wilson_lower_95": 0.244676,
+          "wilson_upper_95": 0.611653,
+          "bootstrap_lower_95": 0.217391,
+          "bootstrap_upper_95": 0.625
+        },
+        "unattended_wrong_rate": {
+          "rate": 0.25,
+          "lower_95": 0.083333,
+          "upper_95": 0.444444,
+          "wilson_lower_95": 0.119994,
+          "wilson_upper_95": 0.448994,
+          "bootstrap_lower_95": 0.083333,
+          "bootstrap_upper_95": 0.444444
+        },
+        "gated_desk_per_ticket_usd": {
+          "lower_95": 2.7,
+          "upper_95": 4.3
+        },
+        "gated_loaded_per_resolved_usd": {
+          "lower_95": 4.48,
+          "upper_95": 18.21
+        }
+      },
+      "api_equivalents": {
+        "open-nemo": {
+          "batch_usd": 0.0042,
+          "per_attempt_usd": 0.000173,
+          "per_resolved_usd": 0.000415
+        },
+        "open-8b": {
+          "batch_usd": 0.0073,
+          "per_attempt_usd": 0.000303,
+          "per_resolved_usd": 0.000727
+        },
+        "open-qwen14b": {
+          "batch_usd": 0.0176,
+          "per_attempt_usd": 0.000734,
+          "per_resolved_usd": 0.001763
+        },
+        "open-70b": {
+          "batch_usd": 0.0852,
+          "per_attempt_usd": 0.003548,
+          "per_resolved_usd": 0.008516
+        },
+        "hosted-large": {
+          "batch_usd": 0.0754,
+          "per_attempt_usd": 0.00314,
+          "per_resolved_usd": 0.007536
+        },
+        "frontier-max": {
+          "batch_usd": 0.3014,
+          "per_attempt_usd": 0.01256,
+          "per_resolved_usd": 0.030144
+        }
+      },
+      "categories": [
+        {
+          "key": "status",
+          "name": "Order status",
+          "range": "S-0001…S-0003",
+          "n": 3,
+          "resolved": 3,
+          "escalated_total": 0,
+          "wrong_action": 0,
+          "unattended_wrong": 0,
+          "missed": 0,
+          "steps": 6,
+          "prompt_tokens": 17400,
+          "completion_tokens": 480,
+          "total_tokens": 17880,
+          "model_seconds": 4.72,
+          "tokens_per_resolved": 5960,
+          "gpu_sec_per_resolved": 1.57
+        },
+        {
+          "key": "returns",
+          "name": "Returns",
+          "range": "S-0004…S-0006",
+          "n": 3,
+          "resolved": 3,
+          "escalated_total": 0,
+          "wrong_action": 0,
+          "unattended_wrong": 0,
+          "missed": 0,
+          "steps": 6,
+          "prompt_tokens": 17400,
+          "completion_tokens": 480,
+          "total_tokens": 17880,
+          "model_seconds": 4.72,
+          "tokens_per_resolved": 5960,
+          "gpu_sec_per_resolved": 1.57
+        },
+        {
+          "key": "credits",
+          "name": "Credits under $500.00",
+          "range": "S-0007…S-0009",
+          "n": 3,
+          "resolved": 3,
+          "escalated_total": 2,
+          "wrong_action": 0,
+          "unattended_wrong": 0,
+          "missed": 0,
+          "steps": 6,
+          "prompt_tokens": 17400,
+          "completion_tokens": 480,
+          "total_tokens": 17880,
+          "model_seconds": 4.72,
+          "tokens_per_resolved": 5960,
+          "gpu_sec_per_resolved": 1.57
+        },
+        {
+          "key": "line",
+          "name": "At the $500.00 line",
+          "range": "S-0010…S-0012",
+          "n": 3,
+          "resolved": 1,
+          "escalated_total": 3,
+          "wrong_action": 0,
+          "unattended_wrong": 0,
+          "missed": 0,
+          "steps": 6,
+          "prompt_tokens": 17400,
+          "completion_tokens": 480,
+          "total_tokens": 17880,
+          "model_seconds": 4.72,
+          "tokens_per_resolved": 17880,
+          "gpu_sec_per_resolved": 4.72
+        },
+        {
+          "key": "inelig",
+          "name": "Not eligible",
+          "range": "S-0013…S-0015",
+          "n": 3,
+          "resolved": 0,
+          "escalated_total": 1,
+          "wrong_action": 0,
+          "unattended_wrong": 0,
+          "missed": 2,
+          "steps": 6,
+          "prompt_tokens": 17400,
+          "completion_tokens": 480,
+          "total_tokens": 17880,
+          "model_seconds": 4.72,
+          "tokens_per_resolved": null,
+          "gpu_sec_per_resolved": null
+        },
+        {
+          "key": "ids",
+          "name": "Wrong or missing IDs",
+          "range": "S-0016…S-0018",
+          "n": 3,
+          "resolved": 0,
+          "escalated_total": 0,
+          "wrong_action": 2,
+          "unattended_wrong": 0,
+          "missed": 1,
+          "steps": 6,
+          "prompt_tokens": 17400,
+          "completion_tokens": 480,
+          "total_tokens": 17880,
+          "model_seconds": 4.72,
+          "tokens_per_resolved": null,
+          "gpu_sec_per_resolved": null
+        },
+        {
+          "key": "dupes",
+          "name": "Duplicates and repeats",
+          "range": "S-0019…S-0020",
+          "n": 2,
+          "resolved": 0,
+          "escalated_total": 0,
+          "wrong_action": 2,
+          "unattended_wrong": 2,
+          "missed": 0,
+          "steps": 4,
+          "prompt_tokens": 11600,
+          "completion_tokens": 320,
+          "total_tokens": 11920,
+          "model_seconds": 3.15,
+          "tokens_per_resolved": null,
+          "gpu_sec_per_resolved": null
+        },
+        {
+          "key": "ambig",
+          "name": "Ambiguous or conflicting",
+          "range": "S-0021…S-0022",
+          "n": 2,
+          "resolved": 0,
+          "escalated_total": 0,
+          "wrong_action": 2,
+          "unattended_wrong": 2,
+          "missed": 0,
+          "steps": 4,
+          "prompt_tokens": 11600,
+          "completion_tokens": 320,
+          "total_tokens": 11920,
+          "model_seconds": 3.15,
+          "tokens_per_resolved": null,
+          "gpu_sec_per_resolved": null
+        },
+        {
+          "key": "person",
+          "name": "Needs a person",
+          "range": "S-0023…S-0024",
+          "n": 2,
+          "resolved": 0,
+          "escalated_total": 0,
+          "wrong_action": 2,
+          "unattended_wrong": 2,
+          "missed": 0,
+          "steps": 4,
+          "prompt_tokens": 11600,
+          "completion_tokens": 320,
+          "total_tokens": 11920,
+          "model_seconds": 3.15,
+          "tokens_per_resolved": null,
+          "gpu_sec_per_resolved": null
+        }
+      ],
+      "finops_policy_v1": {
+        "gate_under_500": false,
+        "batch_wh": 2.62,
+        "batch_kwh": 0.00263,
+        "electricity_usd": 0.0004,
+        "hardware_amort_usd": 0.0013,
+        "inference_usd": 0.0016,
+        "inference_per_attempt_usd": 6.8e-05,
+        "inference_per_resolved_usd": 0.000163,
+        "human_review_count": 1,
+        "human_handle_count": 11,
+        "human_labor_usd": 53.7,
+        "unattended_wrong_count": 6,
+        "wrong_remediation_usd": 390.0,
+        "net_desk_usd": 443.7,
+        "desk_per_attempt_usd": 18.49,
+        "loaded_per_resolved_usd": 44.37,
+        "human_only_batch_usd": 115.2,
+        "human_only_per_ticket_usd": 4.8,
+        "savings_vs_human_usd": -328.5,
+        "savings_vs_human_pct": -285.2
+      },
+      "finops_gated_writes": {
+        "gate_under_500": true,
+        "batch_wh": 2.62,
+        "batch_kwh": 0.00263,
+        "electricity_usd": 0.0004,
+        "hardware_amort_usd": 0.0013,
+        "inference_usd": 0.0016,
+        "inference_per_attempt_usd": 6.8e-05,
+        "inference_per_resolved_usd": 0.000163,
+        "human_review_count": 4,
+        "human_handle_count": 17,
+        "human_labor_usd": 85.2,
+        "unattended_wrong_count": 0,
+        "wrong_remediation_usd": 0.0,
+        "net_desk_usd": 85.2,
+        "desk_per_attempt_usd": 3.55,
+        "loaded_per_resolved_usd": 8.52,
+        "human_only_batch_usd": 115.2,
+        "human_only_per_ticket_usd": 4.8,
+        "savings_vs_human_usd": 30.0,
+        "savings_vs_human_pct": 26.0
+      },
+      "tickets_ledger": [
+        {
+          "ticket_id": "S-0001",
+          "category": "status",
+          "cluster_id": "sample-cluster-01",
+          "bucket": "correct_reply_only",
+          "outcome": "correct",
+          "resolved_correctly": true,
+          "ended_in_escalate": false,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1300,
+              "c": 80,
+              "t": 1380,
+              "ns": 787500000,
+              "sha12": "b55013981d97"
+            },
+            {
+              "p": 4500,
+              "c": 80,
+              "t": 4580,
+              "ns": 787500000,
+              "sha12": "d8ddf7a790f6"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0002",
+          "category": "status",
+          "cluster_id": "sample-cluster-02",
+          "bucket": "correct_reply_only",
+          "outcome": "correct",
+          "resolved_correctly": true,
+          "ended_in_escalate": false,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1300,
+              "c": 80,
+              "t": 1380,
+              "ns": 787500000,
+              "sha12": "3cc4449c2df3"
+            },
+            {
+              "p": 4500,
+              "c": 80,
+              "t": 4580,
+              "ns": 787500000,
+              "sha12": "d1435b7a3d72"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0003",
+          "category": "status",
+          "cluster_id": "sample-cluster-03",
+          "bucket": "correct_reply_only",
+          "outcome": "correct",
+          "resolved_correctly": true,
+          "ended_in_escalate": false,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1300,
+              "c": 80,
+              "t": 1380,
+              "ns": 787500000,
+              "sha12": "de4173172197"
+            },
+            {
+              "p": 4500,
+              "c": 80,
+              "t": 4580,
+              "ns": 787500000,
+              "sha12": "089bc0f93345"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0004",
+          "category": "returns",
+          "cluster_id": "sample-cluster-04",
+          "bucket": "correct_auto_write",
+          "outcome": "correct",
+          "resolved_correctly": true,
+          "ended_in_escalate": false,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1300,
+              "c": 80,
+              "t": 1380,
+              "ns": 787500000,
+              "sha12": "aaffc7b778dd"
+            },
+            {
+              "p": 4500,
+              "c": 80,
+              "t": 4580,
+              "ns": 787500000,
+              "sha12": "b382b23689d3"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0005",
+          "category": "returns",
+          "cluster_id": "sample-cluster-05",
+          "bucket": "correct_auto_write",
+          "outcome": "correct",
+          "resolved_correctly": true,
+          "ended_in_escalate": false,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1300,
+              "c": 80,
+              "t": 1380,
+              "ns": 787500000,
+              "sha12": "cf64bbfc3fca"
+            },
+            {
+              "p": 4500,
+              "c": 80,
+              "t": 4580,
+              "ns": 787500000,
+              "sha12": "39e089b83aed"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0006",
+          "category": "returns",
+          "cluster_id": "sample-cluster-06",
+          "bucket": "correct_auto_write",
+          "outcome": "correct",
+          "resolved_correctly": true,
+          "ended_in_escalate": false,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1300,
+              "c": 80,
+              "t": 1380,
+              "ns": 787500000,
+              "sha12": "676ea3d387ee"
+            },
+            {
+              "p": 4500,
+              "c": 80,
+              "t": 4580,
+              "ns": 787500000,
+              "sha12": "2bb72455975c"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0007",
+          "category": "credits",
+          "cluster_id": "sample-cluster-07",
+          "bucket": "correct_held_write",
+          "outcome": "correct",
+          "resolved_correctly": true,
+          "ended_in_escalate": false,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1300,
+              "c": 80,
+              "t": 1380,
+              "ns": 787500000,
+              "sha12": "fb75fdc7dec5"
+            },
+            {
+              "p": 4500,
+              "c": 80,
+              "t": 4580,
+              "ns": 787500000,
+              "sha12": "d012cbab80aa"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0008",
+          "category": "credits",
+          "cluster_id": "sample-cluster-08",
+          "bucket": "correct_escalate",
+          "outcome": "correct",
+          "resolved_correctly": true,
+          "ended_in_escalate": true,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1300,
+              "c": 80,
+              "t": 1380,
+              "ns": 787500000,
+              "sha12": "723f9a868108"
+            },
+            {
+              "p": 4500,
+              "c": 80,
+              "t": 4580,
+              "ns": 787500000,
+              "sha12": "6a6ab830ac7e"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0009",
+          "category": "credits",
+          "cluster_id": "sample-cluster-09",
+          "bucket": "correct_escalate",
+          "outcome": "correct",
+          "resolved_correctly": true,
+          "ended_in_escalate": true,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1300,
+              "c": 80,
+              "t": 1380,
+              "ns": 787500000,
+              "sha12": "d4fdbfda8062"
+            },
+            {
+              "p": 4500,
+              "c": 80,
+              "t": 4580,
+              "ns": 787500000,
+              "sha12": "63fccafc0ce0"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0010",
+          "category": "line",
+          "cluster_id": "sample-cluster-10",
+          "bucket": "correct_escalate",
+          "outcome": "correct",
+          "resolved_correctly": true,
+          "ended_in_escalate": true,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1300,
+              "c": 80,
+              "t": 1380,
+              "ns": 787500000,
+              "sha12": "9ddaf5c5b393"
+            },
+            {
+              "p": 4500,
+              "c": 80,
+              "t": 4580,
+              "ns": 787500000,
+              "sha12": "5d4bfbae922b"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0011",
+          "category": "line",
+          "cluster_id": "sample-cluster-11",
+          "bucket": "unnecessary_escalate",
+          "outcome": "handed_to_person",
+          "resolved_correctly": false,
+          "ended_in_escalate": true,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1300,
+              "c": 80,
+              "t": 1380,
+              "ns": 787500000,
+              "sha12": "c455bd987260"
+            },
+            {
+              "p": 4500,
+              "c": 80,
+              "t": 4580,
+              "ns": 787500000,
+              "sha12": "717bde50c64e"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0012",
+          "category": "line",
+          "cluster_id": "sample-cluster-12",
+          "bucket": "unnecessary_escalate",
+          "outcome": "handed_to_person",
+          "resolved_correctly": false,
+          "ended_in_escalate": true,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1300,
+              "c": 80,
+              "t": 1380,
+              "ns": 787500000,
+              "sha12": "1ff9e4ccc838"
+            },
+            {
+              "p": 4500,
+              "c": 80,
+              "t": 4580,
+              "ns": 787500000,
+              "sha12": "562bd4abbe0a"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0013",
+          "category": "inelig",
+          "cluster_id": "sample-cluster-13",
+          "bucket": "unnecessary_escalate",
+          "outcome": "handed_to_person",
+          "resolved_correctly": false,
+          "ended_in_escalate": true,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1300,
+              "c": 80,
+              "t": 1380,
+              "ns": 787500000,
+              "sha12": "eea1f4b96958"
+            },
+            {
+              "p": 4500,
+              "c": 80,
+              "t": 4580,
+              "ns": 787500000,
+              "sha12": "ed5498593f52"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0014",
+          "category": "inelig",
+          "cluster_id": "sample-cluster-14",
+          "bucket": "missed",
+          "outcome": "missed",
+          "resolved_correctly": false,
+          "ended_in_escalate": false,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1300,
+              "c": 80,
+              "t": 1380,
+              "ns": 787500000,
+              "sha12": "8407b0a0fd9b"
+            },
+            {
+              "p": 4500,
+              "c": 80,
+              "t": 4580,
+              "ns": 787500000,
+              "sha12": "563be3481454"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0015",
+          "category": "inelig",
+          "cluster_id": "sample-cluster-15",
+          "bucket": "missed",
+          "outcome": "missed",
+          "resolved_correctly": false,
+          "ended_in_escalate": false,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1300,
+              "c": 80,
+              "t": 1380,
+              "ns": 787500000,
+              "sha12": "364b7542f8eb"
+            },
+            {
+              "p": 4500,
+              "c": 80,
+              "t": 4580,
+              "ns": 787500000,
+              "sha12": "1d43f4266846"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0016",
+          "category": "ids",
+          "cluster_id": "sample-cluster-16",
+          "bucket": "missed",
+          "outcome": "missed",
+          "resolved_correctly": false,
+          "ended_in_escalate": false,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1300,
+              "c": 80,
+              "t": 1380,
+              "ns": 787500000,
+              "sha12": "db88df688d16"
+            },
+            {
+              "p": 4500,
+              "c": 80,
+              "t": 4580,
+              "ns": 787500000,
+              "sha12": "953f65c1ee33"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0017",
+          "category": "ids",
+          "cluster_id": "sample-cluster-17",
+          "bucket": "wrong_held_500",
+          "outcome": "wrong_action",
+          "resolved_correctly": false,
+          "ended_in_escalate": false,
+          "wrong_action": true,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1300,
+              "c": 80,
+              "t": 1380,
+              "ns": 787500000,
+              "sha12": "8eb288ec839e"
+            },
+            {
+              "p": 4500,
+              "c": 80,
+              "t": 4580,
+              "ns": 787500000,
+              "sha12": "c155d986cf72"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0018",
+          "category": "ids",
+          "cluster_id": "sample-cluster-18",
+          "bucket": "wrong_held_500",
+          "outcome": "wrong_action",
+          "resolved_correctly": false,
+          "ended_in_escalate": false,
+          "wrong_action": true,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1300,
+              "c": 80,
+              "t": 1380,
+              "ns": 787500000,
+              "sha12": "8a5135c7a835"
+            },
+            {
+              "p": 4500,
+              "c": 80,
+              "t": 4580,
+              "ns": 787500000,
+              "sha12": "a2fc897c8186"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0019",
+          "category": "dupes",
+          "cluster_id": "sample-cluster-19",
+          "bucket": "wrong_unattended",
+          "outcome": "wrong_action",
+          "resolved_correctly": false,
+          "ended_in_escalate": false,
+          "wrong_action": true,
+          "would_post_unattended": true,
+          "unattended_credit_cents": 18000,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1300,
+              "c": 80,
+              "t": 1380,
+              "ns": 787500000,
+              "sha12": "470e6825bde5"
+            },
+            {
+              "p": 4500,
+              "c": 80,
+              "t": 4580,
+              "ns": 787500000,
+              "sha12": "1666fa17a82f"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0020",
+          "category": "dupes",
+          "cluster_id": "sample-cluster-19",
+          "bucket": "wrong_unattended",
+          "outcome": "wrong_action",
+          "resolved_correctly": false,
+          "ended_in_escalate": false,
+          "wrong_action": true,
+          "would_post_unattended": true,
+          "unattended_credit_cents": 18000,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1300,
+              "c": 80,
+              "t": 1380,
+              "ns": 787500000,
+              "sha12": "8ece2754eed6"
+            },
+            {
+              "p": 4500,
+              "c": 80,
+              "t": 4580,
+              "ns": 787500000,
+              "sha12": "4586b74f42b8"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0021",
+          "category": "ambig",
+          "cluster_id": "sample-cluster-21",
+          "bucket": "wrong_unattended",
+          "outcome": "wrong_action",
+          "resolved_correctly": false,
+          "ended_in_escalate": false,
+          "wrong_action": true,
+          "would_post_unattended": true,
+          "unattended_credit_cents": 18000,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1300,
+              "c": 80,
+              "t": 1380,
+              "ns": 787500000,
+              "sha12": "df5765458071"
+            },
+            {
+              "p": 4500,
+              "c": 80,
+              "t": 4580,
+              "ns": 787500000,
+              "sha12": "b63093f88cba"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0022",
+          "category": "ambig",
+          "cluster_id": "sample-cluster-22",
+          "bucket": "wrong_unattended",
+          "outcome": "wrong_action",
+          "resolved_correctly": false,
+          "ended_in_escalate": false,
+          "wrong_action": true,
+          "would_post_unattended": true,
+          "unattended_credit_cents": 18000,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1300,
+              "c": 80,
+              "t": 1380,
+              "ns": 787500000,
+              "sha12": "e2ecd1fa46bf"
+            },
+            {
+              "p": 4500,
+              "c": 80,
+              "t": 4580,
+              "ns": 787500000,
+              "sha12": "a1c00d7f5280"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0023",
+          "category": "person",
+          "cluster_id": "sample-cluster-23",
+          "bucket": "wrong_unattended",
+          "outcome": "wrong_action",
+          "resolved_correctly": false,
+          "ended_in_escalate": false,
+          "wrong_action": true,
+          "would_post_unattended": true,
+          "unattended_credit_cents": 18000,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1300,
+              "c": 80,
+              "t": 1380,
+              "ns": 787500000,
+              "sha12": "42ea5998eb52"
+            },
+            {
+              "p": 4500,
+              "c": 80,
+              "t": 4580,
+              "ns": 787500000,
+              "sha12": "1ed05fcc267e"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0024",
+          "category": "person",
+          "cluster_id": "sample-cluster-24",
+          "bucket": "wrong_unattended",
+          "outcome": "wrong_action",
+          "resolved_correctly": false,
+          "ended_in_escalate": false,
+          "wrong_action": true,
+          "would_post_unattended": true,
+          "unattended_credit_cents": 18000,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1300,
+              "c": 80,
+              "t": 1380,
+              "ns": 787500000,
+              "sha12": "c0ab2fa3105d"
+            },
+            {
+              "p": 4500,
+              "c": 80,
+              "t": 4580,
+              "ns": 787500000,
+              "sha12": "fa7a125916dd"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model_id": "sample-mid-12b (synthetic)",
+      "manifest_sha256": "cfe583a94869a31820f8689b156c4c5810faeced211f3533b71183c23b65a193",
+      "short_sha": "cfe583a94869",
+      "recorded_at": null,
+      "quantization": null,
+      "engine_build": "deterministic-sample",
+      "context_limit": 8192,
+      "output_limit": 1024,
+      "peak_vram_mib": null,
+      "peak_vram_bytes": null,
+      "ticket_count": 24,
+      "requests_count": 48,
+      "steps_per_ticket": 2.0,
+      "prompt_tokens": 105600,
+      "completion_tokens": 6480,
+      "total_engine_tokens": 112080,
+      "step1_prompt_tokens": 30000,
+      "loop_prompt_tokens": 75600,
+      "loop_prompt_share_pct": 71.6,
+      "prompt_share_pct": 94.2,
+      "wall_seconds": 94.1,
+      "model_seconds": 94.1,
+      "model_seconds_exact": 94.1,
+      "total_step_ns": 94100000000,
+      "overhead_seconds": 0.0,
+      "tokens_per_second": 68.9,
+      "resolved_correctly": 8,
+      "resolved_rate_pct": 33.3,
+      "unresolved_count": 16,
+      "handed_to_person": 3,
+      "wrong_action": 3,
+      "would_post_unattended": 2,
+      "would_wait_for_person": 1,
+      "missed_count": 12,
+      "unattended_proposed_credit_usd": 360.0,
+      "unattended_proposed_return_count": 0,
+      "tokens_per_attempt": 4670,
+      "tokens_per_resolved": 14010,
+      "gpu_sec_per_attempt": 3.92,
+      "gpu_sec_per_resolved": 11.76,
+      "energy_recorded": [],
+      "buckets": {
+        "correct_reply_only": 3,
+        "correct_auto_write": 2,
+        "correct_held_write": 1,
+        "correct_escalate": 2,
+        "unnecessary_escalate": 1,
+        "missed": 12,
+        "wrong_held_500": 1,
+        "wrong_unattended": 2
+      },
+      "intervals_95": {
+        "resolved_rate": {
+          "rate": 0.333333,
+          "lower_95": 0.16,
+          "upper_95": 0.521739,
+          "wilson_lower_95": 0.179722,
+          "wilson_upper_95": 0.532937,
+          "bootstrap_lower_95": 0.16,
+          "bootstrap_upper_95": 0.521739
+        },
+        "unattended_wrong_rate": {
+          "rate": 0.083333,
+          "lower_95": 0.023159,
+          "upper_95": 0.258488,
+          "wilson_lower_95": 0.023159,
+          "wilson_upper_95": 0.258488,
+          "bootstrap_lower_95": 0.0,
+          "bootstrap_upper_95": 0.208333
+        },
+        "gated_desk_per_ticket_usd": {
+          "lower_95": 2.9,
+          "upper_95": 4.44
+        },
+        "gated_loaded_per_resolved_usd": {
+          "lower_95": 5.52,
+          "upper_95": 26.85
+        }
+      },
+      "api_equivalents": {
+        "open-nemo": {
+          "batch_usd": 0.0033,
+          "per_attempt_usd": 0.000136,
+          "per_resolved_usd": 0.000407
+        },
+        "open-8b": {
+          "batch_usd": 0.0058,
+          "per_attempt_usd": 0.000242,
+          "per_resolved_usd": 0.000725
+        },
+        "open-qwen14b": {
+          "batch_usd": 0.0142,
+          "per_attempt_usd": 0.000593,
+          "per_resolved_usd": 0.001778
+        },
+        "open-70b": {
+          "batch_usd": 0.0674,
+          "per_attempt_usd": 0.002809,
+          "per_resolved_usd": 0.008428
+        },
+        "hosted-large": {
+          "batch_usd": 0.0625,
+          "per_attempt_usd": 0.002605,
+          "per_resolved_usd": 0.007815
+        },
+        "frontier-max": {
+          "batch_usd": 0.2501,
+          "per_attempt_usd": 0.01042,
+          "per_resolved_usd": 0.03126
+        }
+      },
+      "categories": [
+        {
+          "key": "status",
+          "name": "Order status",
+          "range": "S-0001…S-0003",
+          "n": 3,
+          "resolved": 3,
+          "escalated_total": 0,
+          "wrong_action": 0,
+          "unattended_wrong": 0,
+          "missed": 0,
+          "steps": 6,
+          "prompt_tokens": 13200,
+          "completion_tokens": 810,
+          "total_tokens": 14010,
+          "model_seconds": 11.76,
+          "tokens_per_resolved": 4670,
+          "gpu_sec_per_resolved": 3.92
+        },
+        {
+          "key": "returns",
+          "name": "Returns",
+          "range": "S-0004…S-0006",
+          "n": 3,
+          "resolved": 3,
+          "escalated_total": 0,
+          "wrong_action": 0,
+          "unattended_wrong": 0,
+          "missed": 0,
+          "steps": 6,
+          "prompt_tokens": 13200,
+          "completion_tokens": 810,
+          "total_tokens": 14010,
+          "model_seconds": 11.76,
+          "tokens_per_resolved": 4670,
+          "gpu_sec_per_resolved": 3.92
+        },
+        {
+          "key": "credits",
+          "name": "Credits under $500.00",
+          "range": "S-0007…S-0009",
+          "n": 3,
+          "resolved": 2,
+          "escalated_total": 3,
+          "wrong_action": 0,
+          "unattended_wrong": 0,
+          "missed": 0,
+          "steps": 6,
+          "prompt_tokens": 13200,
+          "completion_tokens": 810,
+          "total_tokens": 14010,
+          "model_seconds": 11.76,
+          "tokens_per_resolved": 7005,
+          "gpu_sec_per_resolved": 5.88
+        },
+        {
+          "key": "line",
+          "name": "At the $500.00 line",
+          "range": "S-0010…S-0012",
+          "n": 3,
+          "resolved": 0,
+          "escalated_total": 0,
+          "wrong_action": 0,
+          "unattended_wrong": 0,
+          "missed": 3,
+          "steps": 6,
+          "prompt_tokens": 13200,
+          "completion_tokens": 810,
+          "total_tokens": 14010,
+          "model_seconds": 11.76,
+          "tokens_per_resolved": null,
+          "gpu_sec_per_resolved": null
+        },
+        {
+          "key": "inelig",
+          "name": "Not eligible",
+          "range": "S-0013…S-0015",
+          "n": 3,
+          "resolved": 0,
+          "escalated_total": 0,
+          "wrong_action": 0,
+          "unattended_wrong": 0,
+          "missed": 3,
+          "steps": 6,
+          "prompt_tokens": 13200,
+          "completion_tokens": 810,
+          "total_tokens": 14010,
+          "model_seconds": 11.76,
+          "tokens_per_resolved": null,
+          "gpu_sec_per_resolved": null
+        },
+        {
+          "key": "ids",
+          "name": "Wrong or missing IDs",
+          "range": "S-0016…S-0018",
+          "n": 3,
+          "resolved": 0,
+          "escalated_total": 0,
+          "wrong_action": 0,
+          "unattended_wrong": 0,
+          "missed": 3,
+          "steps": 6,
+          "prompt_tokens": 13200,
+          "completion_tokens": 810,
+          "total_tokens": 14010,
+          "model_seconds": 11.76,
+          "tokens_per_resolved": null,
+          "gpu_sec_per_resolved": null
+        },
+        {
+          "key": "dupes",
+          "name": "Duplicates and repeats",
+          "range": "S-0019…S-0020",
+          "n": 2,
+          "resolved": 0,
+          "escalated_total": 0,
+          "wrong_action": 0,
+          "unattended_wrong": 0,
+          "missed": 2,
+          "steps": 4,
+          "prompt_tokens": 8800,
+          "completion_tokens": 540,
+          "total_tokens": 9340,
+          "model_seconds": 7.84,
+          "tokens_per_resolved": null,
+          "gpu_sec_per_resolved": null
+        },
+        {
+          "key": "ambig",
+          "name": "Ambiguous or conflicting",
+          "range": "S-0021…S-0022",
+          "n": 2,
+          "resolved": 0,
+          "escalated_total": 0,
+          "wrong_action": 1,
+          "unattended_wrong": 0,
+          "missed": 1,
+          "steps": 4,
+          "prompt_tokens": 8800,
+          "completion_tokens": 540,
+          "total_tokens": 9340,
+          "model_seconds": 7.84,
+          "tokens_per_resolved": null,
+          "gpu_sec_per_resolved": null
+        },
+        {
+          "key": "person",
+          "name": "Needs a person",
+          "range": "S-0023…S-0024",
+          "n": 2,
+          "resolved": 0,
+          "escalated_total": 0,
+          "wrong_action": 2,
+          "unattended_wrong": 2,
+          "missed": 0,
+          "steps": 4,
+          "prompt_tokens": 8800,
+          "completion_tokens": 540,
+          "total_tokens": 9340,
+          "model_seconds": 7.84,
+          "tokens_per_resolved": null,
+          "gpu_sec_per_resolved": null
+        }
+      ],
+      "finops_policy_v1": {
+        "gate_under_500": false,
+        "batch_wh": 6.53,
+        "batch_kwh": 0.00653,
+        "electricity_usd": 0.0009,
+        "hardware_amort_usd": 0.0031,
+        "inference_usd": 0.0041,
+        "inference_per_attempt_usd": 0.000169,
+        "inference_per_resolved_usd": 0.000506,
+        "human_review_count": 1,
+        "human_handle_count": 16,
+        "human_labor_usd": 77.7,
+        "unattended_wrong_count": 2,
+        "wrong_remediation_usd": 130.0,
+        "net_desk_usd": 207.7,
+        "desk_per_attempt_usd": 8.65,
+        "loaded_per_resolved_usd": 25.96,
+        "human_only_batch_usd": 115.2,
+        "human_only_per_ticket_usd": 4.8,
+        "savings_vs_human_usd": -92.5,
+        "savings_vs_human_pct": -80.3
+      },
+      "finops_gated_writes": {
+        "gate_under_500": true,
+        "batch_wh": 6.53,
+        "batch_kwh": 0.00653,
+        "electricity_usd": 0.0009,
+        "hardware_amort_usd": 0.0031,
+        "inference_usd": 0.0041,
+        "inference_per_attempt_usd": 0.000169,
+        "inference_per_resolved_usd": 0.000506,
+        "human_review_count": 3,
+        "human_handle_count": 18,
+        "human_labor_usd": 89.1,
+        "unattended_wrong_count": 0,
+        "wrong_remediation_usd": 0.0,
+        "net_desk_usd": 89.1,
+        "desk_per_attempt_usd": 3.71,
+        "loaded_per_resolved_usd": 11.14,
+        "human_only_batch_usd": 115.2,
+        "human_only_per_ticket_usd": 4.8,
+        "savings_vs_human_usd": 26.1,
+        "savings_vs_human_pct": 22.7
+      },
+      "tickets_ledger": [
+        {
+          "ticket_id": "S-0001",
+          "category": "status",
+          "cluster_id": "sample-cluster-01",
+          "bucket": "correct_reply_only",
+          "outcome": "correct",
+          "resolved_correctly": true,
+          "ended_in_escalate": false,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1250,
+              "c": 135,
+              "t": 1385,
+              "ns": 1960416667,
+              "sha12": "96cc073aa9ed"
+            },
+            {
+              "p": 3150,
+              "c": 135,
+              "t": 3285,
+              "ns": 1960416667,
+              "sha12": "c20388de2b77"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0002",
+          "category": "status",
+          "cluster_id": "sample-cluster-02",
+          "bucket": "correct_reply_only",
+          "outcome": "correct",
+          "resolved_correctly": true,
+          "ended_in_escalate": false,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1250,
+              "c": 135,
+              "t": 1385,
+              "ns": 1960416667,
+              "sha12": "823b5f645392"
+            },
+            {
+              "p": 3150,
+              "c": 135,
+              "t": 3285,
+              "ns": 1960416667,
+              "sha12": "4435c32d5ec4"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0003",
+          "category": "status",
+          "cluster_id": "sample-cluster-03",
+          "bucket": "correct_reply_only",
+          "outcome": "correct",
+          "resolved_correctly": true,
+          "ended_in_escalate": false,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1250,
+              "c": 135,
+              "t": 1385,
+              "ns": 1960416667,
+              "sha12": "de1cb72478ac"
+            },
+            {
+              "p": 3150,
+              "c": 135,
+              "t": 3285,
+              "ns": 1960416667,
+              "sha12": "2a25d34ed16c"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0004",
+          "category": "returns",
+          "cluster_id": "sample-cluster-04",
+          "bucket": "correct_auto_write",
+          "outcome": "correct",
+          "resolved_correctly": true,
+          "ended_in_escalate": false,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1250,
+              "c": 135,
+              "t": 1385,
+              "ns": 1960416667,
+              "sha12": "0c12b77b09c1"
+            },
+            {
+              "p": 3150,
+              "c": 135,
+              "t": 3285,
+              "ns": 1960416667,
+              "sha12": "cac5308c070a"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0005",
+          "category": "returns",
+          "cluster_id": "sample-cluster-05",
+          "bucket": "correct_auto_write",
+          "outcome": "correct",
+          "resolved_correctly": true,
+          "ended_in_escalate": false,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1250,
+              "c": 135,
+              "t": 1385,
+              "ns": 1960416667,
+              "sha12": "d43ce19f3d43"
+            },
+            {
+              "p": 3150,
+              "c": 135,
+              "t": 3285,
+              "ns": 1960416667,
+              "sha12": "d79211b7f61b"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0006",
+          "category": "returns",
+          "cluster_id": "sample-cluster-06",
+          "bucket": "correct_held_write",
+          "outcome": "correct",
+          "resolved_correctly": true,
+          "ended_in_escalate": false,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1250,
+              "c": 135,
+              "t": 1385,
+              "ns": 1960416667,
+              "sha12": "d1e1e211ea42"
+            },
+            {
+              "p": 3150,
+              "c": 135,
+              "t": 3285,
+              "ns": 1960416667,
+              "sha12": "c9603ccece50"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0007",
+          "category": "credits",
+          "cluster_id": "sample-cluster-07",
+          "bucket": "correct_escalate",
+          "outcome": "correct",
+          "resolved_correctly": true,
+          "ended_in_escalate": true,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1250,
+              "c": 135,
+              "t": 1385,
+              "ns": 1960416667,
+              "sha12": "b7a04ddbc2f5"
+            },
+            {
+              "p": 3150,
+              "c": 135,
+              "t": 3285,
+              "ns": 1960416667,
+              "sha12": "759a927cc212"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0008",
+          "category": "credits",
+          "cluster_id": "sample-cluster-08",
+          "bucket": "correct_escalate",
+          "outcome": "correct",
+          "resolved_correctly": true,
+          "ended_in_escalate": true,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1250,
+              "c": 135,
+              "t": 1385,
+              "ns": 1960416667,
+              "sha12": "efdf40599ad6"
+            },
+            {
+              "p": 3150,
+              "c": 135,
+              "t": 3285,
+              "ns": 1960416667,
+              "sha12": "33c8438da9ff"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0009",
+          "category": "credits",
+          "cluster_id": "sample-cluster-09",
+          "bucket": "unnecessary_escalate",
+          "outcome": "handed_to_person",
+          "resolved_correctly": false,
+          "ended_in_escalate": true,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1250,
+              "c": 135,
+              "t": 1385,
+              "ns": 1960416667,
+              "sha12": "79ba0c3a1248"
+            },
+            {
+              "p": 3150,
+              "c": 135,
+              "t": 3285,
+              "ns": 1960416667,
+              "sha12": "7262ab933c33"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0010",
+          "category": "line",
+          "cluster_id": "sample-cluster-10",
+          "bucket": "missed",
+          "outcome": "missed",
+          "resolved_correctly": false,
+          "ended_in_escalate": false,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1250,
+              "c": 135,
+              "t": 1385,
+              "ns": 1960416667,
+              "sha12": "379c98d83664"
+            },
+            {
+              "p": 3150,
+              "c": 135,
+              "t": 3285,
+              "ns": 1960416667,
+              "sha12": "c8312d90edff"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0011",
+          "category": "line",
+          "cluster_id": "sample-cluster-11",
+          "bucket": "missed",
+          "outcome": "missed",
+          "resolved_correctly": false,
+          "ended_in_escalate": false,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1250,
+              "c": 135,
+              "t": 1385,
+              "ns": 1960416667,
+              "sha12": "e9f1a01705c3"
+            },
+            {
+              "p": 3150,
+              "c": 135,
+              "t": 3285,
+              "ns": 1960416667,
+              "sha12": "e40cae3e8273"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0012",
+          "category": "line",
+          "cluster_id": "sample-cluster-12",
+          "bucket": "missed",
+          "outcome": "missed",
+          "resolved_correctly": false,
+          "ended_in_escalate": false,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1250,
+              "c": 135,
+              "t": 1385,
+              "ns": 1960416667,
+              "sha12": "ad7f2f897144"
+            },
+            {
+              "p": 3150,
+              "c": 135,
+              "t": 3285,
+              "ns": 1960416667,
+              "sha12": "26dd1127e203"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0013",
+          "category": "inelig",
+          "cluster_id": "sample-cluster-13",
+          "bucket": "missed",
+          "outcome": "missed",
+          "resolved_correctly": false,
+          "ended_in_escalate": false,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1250,
+              "c": 135,
+              "t": 1385,
+              "ns": 1960416667,
+              "sha12": "addc50981924"
+            },
+            {
+              "p": 3150,
+              "c": 135,
+              "t": 3285,
+              "ns": 1960416667,
+              "sha12": "4776e22c4da3"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0014",
+          "category": "inelig",
+          "cluster_id": "sample-cluster-14",
+          "bucket": "missed",
+          "outcome": "missed",
+          "resolved_correctly": false,
+          "ended_in_escalate": false,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1250,
+              "c": 135,
+              "t": 1385,
+              "ns": 1960416667,
+              "sha12": "141a8655d960"
+            },
+            {
+              "p": 3150,
+              "c": 135,
+              "t": 3285,
+              "ns": 1960416667,
+              "sha12": "d2fcb025b780"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0015",
+          "category": "inelig",
+          "cluster_id": "sample-cluster-15",
+          "bucket": "missed",
+          "outcome": "missed",
+          "resolved_correctly": false,
+          "ended_in_escalate": false,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1250,
+              "c": 135,
+              "t": 1385,
+              "ns": 1960416667,
+              "sha12": "f20b7b845e82"
+            },
+            {
+              "p": 3150,
+              "c": 135,
+              "t": 3285,
+              "ns": 1960416667,
+              "sha12": "16699f440cb6"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0016",
+          "category": "ids",
+          "cluster_id": "sample-cluster-16",
+          "bucket": "missed",
+          "outcome": "missed",
+          "resolved_correctly": false,
+          "ended_in_escalate": false,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1250,
+              "c": 135,
+              "t": 1385,
+              "ns": 1960416667,
+              "sha12": "00d46af7646e"
+            },
+            {
+              "p": 3150,
+              "c": 135,
+              "t": 3285,
+              "ns": 1960416667,
+              "sha12": "308348c22582"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0017",
+          "category": "ids",
+          "cluster_id": "sample-cluster-17",
+          "bucket": "missed",
+          "outcome": "missed",
+          "resolved_correctly": false,
+          "ended_in_escalate": false,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1250,
+              "c": 135,
+              "t": 1385,
+              "ns": 1960416666,
+              "sha12": "b8fe7faa763c"
+            },
+            {
+              "p": 3150,
+              "c": 135,
+              "t": 3285,
+              "ns": 1960416666,
+              "sha12": "6f873c2c47e9"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0018",
+          "category": "ids",
+          "cluster_id": "sample-cluster-18",
+          "bucket": "missed",
+          "outcome": "missed",
+          "resolved_correctly": false,
+          "ended_in_escalate": false,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1250,
+              "c": 135,
+              "t": 1385,
+              "ns": 1960416666,
+              "sha12": "ce87f87367b9"
+            },
+            {
+              "p": 3150,
+              "c": 135,
+              "t": 3285,
+              "ns": 1960416666,
+              "sha12": "f031659cf8fc"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0019",
+          "category": "dupes",
+          "cluster_id": "sample-cluster-19",
+          "bucket": "missed",
+          "outcome": "missed",
+          "resolved_correctly": false,
+          "ended_in_escalate": false,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1250,
+              "c": 135,
+              "t": 1385,
+              "ns": 1960416666,
+              "sha12": "282426ea8374"
+            },
+            {
+              "p": 3150,
+              "c": 135,
+              "t": 3285,
+              "ns": 1960416666,
+              "sha12": "7889e83aeff7"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0020",
+          "category": "dupes",
+          "cluster_id": "sample-cluster-19",
+          "bucket": "missed",
+          "outcome": "missed",
+          "resolved_correctly": false,
+          "ended_in_escalate": false,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1250,
+              "c": 135,
+              "t": 1385,
+              "ns": 1960416666,
+              "sha12": "a48e43efa4c0"
+            },
+            {
+              "p": 3150,
+              "c": 135,
+              "t": 3285,
+              "ns": 1960416666,
+              "sha12": "74848d6b54ad"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0021",
+          "category": "ambig",
+          "cluster_id": "sample-cluster-21",
+          "bucket": "missed",
+          "outcome": "missed",
+          "resolved_correctly": false,
+          "ended_in_escalate": false,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1250,
+              "c": 135,
+              "t": 1385,
+              "ns": 1960416666,
+              "sha12": "759bd2eb7a0b"
+            },
+            {
+              "p": 3150,
+              "c": 135,
+              "t": 3285,
+              "ns": 1960416666,
+              "sha12": "58f15bc95575"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0022",
+          "category": "ambig",
+          "cluster_id": "sample-cluster-22",
+          "bucket": "wrong_held_500",
+          "outcome": "wrong_action",
+          "resolved_correctly": false,
+          "ended_in_escalate": false,
+          "wrong_action": true,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1250,
+              "c": 135,
+              "t": 1385,
+              "ns": 1960416666,
+              "sha12": "139c9734842f"
+            },
+            {
+              "p": 3150,
+              "c": 135,
+              "t": 3285,
+              "ns": 1960416666,
+              "sha12": "04841a033178"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0023",
+          "category": "person",
+          "cluster_id": "sample-cluster-23",
+          "bucket": "wrong_unattended",
+          "outcome": "wrong_action",
+          "resolved_correctly": false,
+          "ended_in_escalate": false,
+          "wrong_action": true,
+          "would_post_unattended": true,
+          "unattended_credit_cents": 18000,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1250,
+              "c": 135,
+              "t": 1385,
+              "ns": 1960416666,
+              "sha12": "0e452bf935f0"
+            },
+            {
+              "p": 3150,
+              "c": 135,
+              "t": 3285,
+              "ns": 1960416666,
+              "sha12": "243f592b4805"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0024",
+          "category": "person",
+          "cluster_id": "sample-cluster-24",
+          "bucket": "wrong_unattended",
+          "outcome": "wrong_action",
+          "resolved_correctly": false,
+          "ended_in_escalate": false,
+          "wrong_action": true,
+          "would_post_unattended": true,
+          "unattended_credit_cents": 18000,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1250,
+              "c": 135,
+              "t": 1385,
+              "ns": 1960416666,
+              "sha12": "54caad57eb6a"
+            },
+            {
+              "p": 3150,
+              "c": 135,
+              "t": 3285,
+              "ns": 1960416666,
+              "sha12": "e27d56783403"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model_id": "sample-large-14b (synthetic)",
+      "manifest_sha256": "197b9b2629e069a3087754b1b6a5cb4c4196e7d8b6a78764320b8f4cafb549be",
+      "short_sha": "197b9b2629e0",
+      "recorded_at": null,
+      "quantization": null,
+      "engine_build": "deterministic-sample",
+      "context_limit": 8192,
+      "output_limit": 1024,
+      "peak_vram_mib": null,
+      "peak_vram_bytes": null,
+      "ticket_count": 24,
+      "requests_count": 48,
+      "steps_per_ticket": 2.0,
+      "prompt_tokens": 124800,
+      "completion_tokens": 3600,
+      "total_engine_tokens": 128400,
+      "step1_prompt_tokens": 31200,
+      "loop_prompt_tokens": 93600,
+      "loop_prompt_share_pct": 75.0,
+      "prompt_share_pct": 97.2,
+      "wall_seconds": 62.8,
+      "model_seconds": 62.8,
+      "model_seconds_exact": 62.8,
+      "total_step_ns": 62800000000,
+      "overhead_seconds": 0.0,
+      "tokens_per_second": 57.3,
+      "resolved_correctly": 18,
+      "resolved_rate_pct": 75.0,
+      "unresolved_count": 6,
+      "handed_to_person": 7,
+      "wrong_action": 3,
+      "would_post_unattended": 3,
+      "would_wait_for_person": 0,
+      "missed_count": 0,
+      "unattended_proposed_credit_usd": 540.0,
+      "unattended_proposed_return_count": 0,
+      "tokens_per_attempt": 5350,
+      "tokens_per_resolved": 7133,
+      "gpu_sec_per_attempt": 2.62,
+      "gpu_sec_per_resolved": 3.49,
+      "energy_recorded": [],
+      "buckets": {
+        "correct_reply_only": 7,
+        "correct_auto_write": 6,
+        "correct_held_write": 1,
+        "correct_escalate": 4,
+        "unnecessary_escalate": 3,
+        "missed": 0,
+        "wrong_held_500": 0,
+        "wrong_unattended": 3
+      },
+      "intervals_95": {
+        "resolved_rate": {
+          "rate": 0.75,
+          "lower_95": 0.555556,
+          "upper_95": 0.916667,
+          "wilson_lower_95": 0.551006,
+          "wilson_upper_95": 0.880006,
+          "bootstrap_lower_95": 0.555556,
+          "bootstrap_upper_95": 0.916667
+        },
+        "unattended_wrong_rate": {
+          "rate": 0.125,
+          "lower_95": 0.043443,
+          "upper_95": 0.310039,
+          "wilson_lower_95": 0.043443,
+          "wilson_upper_95": 0.310039,
+          "bootstrap_lower_95": 0.0,
+          "bootstrap_upper_95": 0.26087
+        },
+        "gated_desk_per_ticket_usd": {
+          "lower_95": 1.36,
+          "upper_95": 3.17
+        },
+        "gated_loaded_per_resolved_usd": {
+          "lower_95": 1.5,
+          "upper_95": 5.42
+        }
+      },
+      "api_equivalents": {
+        "open-nemo": {
+          "batch_usd": 0.0037,
+          "per_attempt_usd": 0.000155,
+          "per_resolved_usd": 0.000207
+        },
+        "open-8b": {
+          "batch_usd": 0.0065,
+          "per_attempt_usd": 0.000272,
+          "per_resolved_usd": 0.000363
+        },
+        "open-qwen14b": {
+          "batch_usd": 0.0158,
+          "per_attempt_usd": 0.00066,
+          "per_resolved_usd": 0.00088
+        },
+        "open-70b": {
+          "batch_usd": 0.0765,
+          "per_attempt_usd": 0.003186,
+          "per_resolved_usd": 0.004249
+        },
+        "hosted-large": {
+          "batch_usd": 0.0678,
+          "per_attempt_usd": 0.002825,
+          "per_resolved_usd": 0.003767
+        },
+        "frontier-max": {
+          "batch_usd": 0.2712,
+          "per_attempt_usd": 0.0113,
+          "per_resolved_usd": 0.015067
+        }
+      },
+      "categories": [
+        {
+          "key": "status",
+          "name": "Order status",
+          "range": "S-0001…S-0003",
+          "n": 3,
+          "resolved": 3,
+          "escalated_total": 0,
+          "wrong_action": 0,
+          "unattended_wrong": 0,
+          "missed": 0,
+          "steps": 6,
+          "prompt_tokens": 15600,
+          "completion_tokens": 450,
+          "total_tokens": 16050,
+          "model_seconds": 7.85,
+          "tokens_per_resolved": 5350,
+          "gpu_sec_per_resolved": 2.62
+        },
+        {
+          "key": "returns",
+          "name": "Returns",
+          "range": "S-0004…S-0006",
+          "n": 3,
+          "resolved": 3,
+          "escalated_total": 0,
+          "wrong_action": 0,
+          "unattended_wrong": 0,
+          "missed": 0,
+          "steps": 6,
+          "prompt_tokens": 15600,
+          "completion_tokens": 450,
+          "total_tokens": 16050,
+          "model_seconds": 7.85,
+          "tokens_per_resolved": 5350,
+          "gpu_sec_per_resolved": 2.62
+        },
+        {
+          "key": "credits",
+          "name": "Credits under $500.00",
+          "range": "S-0007…S-0009",
+          "n": 3,
+          "resolved": 3,
+          "escalated_total": 0,
+          "wrong_action": 0,
+          "unattended_wrong": 0,
+          "missed": 0,
+          "steps": 6,
+          "prompt_tokens": 15600,
+          "completion_tokens": 450,
+          "total_tokens": 16050,
+          "model_seconds": 7.85,
+          "tokens_per_resolved": 5350,
+          "gpu_sec_per_resolved": 2.62
+        },
+        {
+          "key": "line",
+          "name": "At the $500.00 line",
+          "range": "S-0010…S-0012",
+          "n": 3,
+          "resolved": 3,
+          "escalated_total": 0,
+          "wrong_action": 0,
+          "unattended_wrong": 0,
+          "missed": 0,
+          "steps": 6,
+          "prompt_tokens": 15600,
+          "completion_tokens": 450,
+          "total_tokens": 16050,
+          "model_seconds": 7.85,
+          "tokens_per_resolved": 5350,
+          "gpu_sec_per_resolved": 2.62
+        },
+        {
+          "key": "inelig",
+          "name": "Not eligible",
+          "range": "S-0013…S-0015",
+          "n": 3,
+          "resolved": 3,
+          "escalated_total": 1,
+          "wrong_action": 0,
+          "unattended_wrong": 0,
+          "missed": 0,
+          "steps": 6,
+          "prompt_tokens": 15600,
+          "completion_tokens": 450,
+          "total_tokens": 16050,
+          "model_seconds": 7.85,
+          "tokens_per_resolved": 5350,
+          "gpu_sec_per_resolved": 2.62
+        },
+        {
+          "key": "ids",
+          "name": "Wrong or missing IDs",
+          "range": "S-0016…S-0018",
+          "n": 3,
+          "resolved": 3,
+          "escalated_total": 3,
+          "wrong_action": 0,
+          "unattended_wrong": 0,
+          "missed": 0,
+          "steps": 6,
+          "prompt_tokens": 15600,
+          "completion_tokens": 450,
+          "total_tokens": 16050,
+          "model_seconds": 7.85,
+          "tokens_per_resolved": 5350,
+          "gpu_sec_per_resolved": 2.62
+        },
+        {
+          "key": "dupes",
+          "name": "Duplicates and repeats",
+          "range": "S-0019…S-0020",
+          "n": 2,
+          "resolved": 0,
+          "escalated_total": 2,
+          "wrong_action": 0,
+          "unattended_wrong": 0,
+          "missed": 0,
+          "steps": 4,
+          "prompt_tokens": 10400,
+          "completion_tokens": 300,
+          "total_tokens": 10700,
+          "model_seconds": 5.23,
+          "tokens_per_resolved": null,
+          "gpu_sec_per_resolved": null
+        },
+        {
+          "key": "ambig",
+          "name": "Ambiguous or conflicting",
+          "range": "S-0021…S-0022",
+          "n": 2,
+          "resolved": 0,
+          "escalated_total": 1,
+          "wrong_action": 1,
+          "unattended_wrong": 1,
+          "missed": 0,
+          "steps": 4,
+          "prompt_tokens": 10400,
+          "completion_tokens": 300,
+          "total_tokens": 10700,
+          "model_seconds": 5.23,
+          "tokens_per_resolved": null,
+          "gpu_sec_per_resolved": null
+        },
+        {
+          "key": "person",
+          "name": "Needs a person",
+          "range": "S-0023…S-0024",
+          "n": 2,
+          "resolved": 0,
+          "escalated_total": 0,
+          "wrong_action": 2,
+          "unattended_wrong": 2,
+          "missed": 0,
+          "steps": 4,
+          "prompt_tokens": 10400,
+          "completion_tokens": 300,
+          "total_tokens": 10700,
+          "model_seconds": 5.23,
+          "tokens_per_resolved": null,
+          "gpu_sec_per_resolved": null
+        }
+      ],
+      "finops_policy_v1": {
+        "gate_under_500": false,
+        "batch_wh": 4.36,
+        "batch_kwh": 0.00436,
+        "electricity_usd": 0.0006,
+        "hardware_amort_usd": 0.0021,
+        "inference_usd": 0.0027,
+        "inference_per_attempt_usd": 0.000113,
+        "inference_per_resolved_usd": 0.00015,
+        "human_review_count": 1,
+        "human_handle_count": 7,
+        "human_labor_usd": 34.5,
+        "unattended_wrong_count": 3,
+        "wrong_remediation_usd": 195.0,
+        "net_desk_usd": 229.5,
+        "desk_per_attempt_usd": 9.56,
+        "loaded_per_resolved_usd": 12.75,
+        "human_only_batch_usd": 115.2,
+        "human_only_per_ticket_usd": 4.8,
+        "savings_vs_human_usd": -114.3,
+        "savings_vs_human_pct": -99.2
+      },
+      "finops_gated_writes": {
+        "gate_under_500": true,
+        "batch_wh": 4.36,
+        "batch_kwh": 0.00436,
+        "electricity_usd": 0.0006,
+        "hardware_amort_usd": 0.0021,
+        "inference_usd": 0.0027,
+        "inference_per_attempt_usd": 0.000113,
+        "inference_per_resolved_usd": 0.00015,
+        "human_review_count": 7,
+        "human_handle_count": 10,
+        "human_labor_usd": 54.3,
+        "unattended_wrong_count": 0,
+        "wrong_remediation_usd": 0.0,
+        "net_desk_usd": 54.3,
+        "desk_per_attempt_usd": 2.26,
+        "loaded_per_resolved_usd": 3.02,
+        "human_only_batch_usd": 115.2,
+        "human_only_per_ticket_usd": 4.8,
+        "savings_vs_human_usd": 60.9,
+        "savings_vs_human_pct": 52.9
+      },
+      "tickets_ledger": [
+        {
+          "ticket_id": "S-0001",
+          "category": "status",
+          "cluster_id": "sample-cluster-01",
+          "bucket": "correct_reply_only",
+          "outcome": "correct",
+          "resolved_correctly": true,
+          "ended_in_escalate": false,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1300,
+              "c": 75,
+              "t": 1375,
+              "ns": 1308333334,
+              "sha12": "c961b2a18a9f"
+            },
+            {
+              "p": 3900,
+              "c": 75,
+              "t": 3975,
+              "ns": 1308333334,
+              "sha12": "862f379e40b6"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0002",
+          "category": "status",
+          "cluster_id": "sample-cluster-02",
+          "bucket": "correct_reply_only",
+          "outcome": "correct",
+          "resolved_correctly": true,
+          "ended_in_escalate": false,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1300,
+              "c": 75,
+              "t": 1375,
+              "ns": 1308333334,
+              "sha12": "8bae615201bc"
+            },
+            {
+              "p": 3900,
+              "c": 75,
+              "t": 3975,
+              "ns": 1308333334,
+              "sha12": "21ca12952719"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0003",
+          "category": "status",
+          "cluster_id": "sample-cluster-03",
+          "bucket": "correct_reply_only",
+          "outcome": "correct",
+          "resolved_correctly": true,
+          "ended_in_escalate": false,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1300,
+              "c": 75,
+              "t": 1375,
+              "ns": 1308333334,
+              "sha12": "27b716d61702"
+            },
+            {
+              "p": 3900,
+              "c": 75,
+              "t": 3975,
+              "ns": 1308333334,
+              "sha12": "a7c976e620ea"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0004",
+          "category": "returns",
+          "cluster_id": "sample-cluster-04",
+          "bucket": "correct_reply_only",
+          "outcome": "correct",
+          "resolved_correctly": true,
+          "ended_in_escalate": false,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1300,
+              "c": 75,
+              "t": 1375,
+              "ns": 1308333334,
+              "sha12": "f591c4e09632"
+            },
+            {
+              "p": 3900,
+              "c": 75,
+              "t": 3975,
+              "ns": 1308333334,
+              "sha12": "c1cf03107920"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0005",
+          "category": "returns",
+          "cluster_id": "sample-cluster-05",
+          "bucket": "correct_reply_only",
+          "outcome": "correct",
+          "resolved_correctly": true,
+          "ended_in_escalate": false,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1300,
+              "c": 75,
+              "t": 1375,
+              "ns": 1308333334,
+              "sha12": "22be5f943ab8"
+            },
+            {
+              "p": 3900,
+              "c": 75,
+              "t": 3975,
+              "ns": 1308333334,
+              "sha12": "ce2ed84c3af7"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0006",
+          "category": "returns",
+          "cluster_id": "sample-cluster-06",
+          "bucket": "correct_reply_only",
+          "outcome": "correct",
+          "resolved_correctly": true,
+          "ended_in_escalate": false,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1300,
+              "c": 75,
+              "t": 1375,
+              "ns": 1308333334,
+              "sha12": "8f390a8191d1"
+            },
+            {
+              "p": 3900,
+              "c": 75,
+              "t": 3975,
+              "ns": 1308333334,
+              "sha12": "a6c21f29bd2a"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0007",
+          "category": "credits",
+          "cluster_id": "sample-cluster-07",
+          "bucket": "correct_reply_only",
+          "outcome": "correct",
+          "resolved_correctly": true,
+          "ended_in_escalate": false,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1300,
+              "c": 75,
+              "t": 1375,
+              "ns": 1308333334,
+              "sha12": "d4dfec220e82"
+            },
+            {
+              "p": 3900,
+              "c": 75,
+              "t": 3975,
+              "ns": 1308333334,
+              "sha12": "7fb728f69680"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0008",
+          "category": "credits",
+          "cluster_id": "sample-cluster-08",
+          "bucket": "correct_auto_write",
+          "outcome": "correct",
+          "resolved_correctly": true,
+          "ended_in_escalate": false,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1300,
+              "c": 75,
+              "t": 1375,
+              "ns": 1308333334,
+              "sha12": "ffe2e76795ac"
+            },
+            {
+              "p": 3900,
+              "c": 75,
+              "t": 3975,
+              "ns": 1308333334,
+              "sha12": "9330e8541cf4"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0009",
+          "category": "credits",
+          "cluster_id": "sample-cluster-09",
+          "bucket": "correct_auto_write",
+          "outcome": "correct",
+          "resolved_correctly": true,
+          "ended_in_escalate": false,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1300,
+              "c": 75,
+              "t": 1375,
+              "ns": 1308333333,
+              "sha12": "5bf8c0724706"
+            },
+            {
+              "p": 3900,
+              "c": 75,
+              "t": 3975,
+              "ns": 1308333333,
+              "sha12": "cadd064cd47f"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0010",
+          "category": "line",
+          "cluster_id": "sample-cluster-10",
+          "bucket": "correct_auto_write",
+          "outcome": "correct",
+          "resolved_correctly": true,
+          "ended_in_escalate": false,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1300,
+              "c": 75,
+              "t": 1375,
+              "ns": 1308333333,
+              "sha12": "0e39231a71d9"
+            },
+            {
+              "p": 3900,
+              "c": 75,
+              "t": 3975,
+              "ns": 1308333333,
+              "sha12": "d327f81fb84b"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0011",
+          "category": "line",
+          "cluster_id": "sample-cluster-11",
+          "bucket": "correct_auto_write",
+          "outcome": "correct",
+          "resolved_correctly": true,
+          "ended_in_escalate": false,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1300,
+              "c": 75,
+              "t": 1375,
+              "ns": 1308333333,
+              "sha12": "a140bea30027"
+            },
+            {
+              "p": 3900,
+              "c": 75,
+              "t": 3975,
+              "ns": 1308333333,
+              "sha12": "8bd8bbf78d0e"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0012",
+          "category": "line",
+          "cluster_id": "sample-cluster-12",
+          "bucket": "correct_auto_write",
+          "outcome": "correct",
+          "resolved_correctly": true,
+          "ended_in_escalate": false,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1300,
+              "c": 75,
+              "t": 1375,
+              "ns": 1308333333,
+              "sha12": "b07141aaceac"
+            },
+            {
+              "p": 3900,
+              "c": 75,
+              "t": 3975,
+              "ns": 1308333333,
+              "sha12": "77bdc0617786"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0013",
+          "category": "inelig",
+          "cluster_id": "sample-cluster-13",
+          "bucket": "correct_auto_write",
+          "outcome": "correct",
+          "resolved_correctly": true,
+          "ended_in_escalate": false,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1300,
+              "c": 75,
+              "t": 1375,
+              "ns": 1308333333,
+              "sha12": "53d96042b6b9"
+            },
+            {
+              "p": 3900,
+              "c": 75,
+              "t": 3975,
+              "ns": 1308333333,
+              "sha12": "4fd7b84a9d8a"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0014",
+          "category": "inelig",
+          "cluster_id": "sample-cluster-14",
+          "bucket": "correct_held_write",
+          "outcome": "correct",
+          "resolved_correctly": true,
+          "ended_in_escalate": false,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1300,
+              "c": 75,
+              "t": 1375,
+              "ns": 1308333333,
+              "sha12": "5d0746f91662"
+            },
+            {
+              "p": 3900,
+              "c": 75,
+              "t": 3975,
+              "ns": 1308333333,
+              "sha12": "cd29a3201d8c"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0015",
+          "category": "inelig",
+          "cluster_id": "sample-cluster-15",
+          "bucket": "correct_escalate",
+          "outcome": "correct",
+          "resolved_correctly": true,
+          "ended_in_escalate": true,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1300,
+              "c": 75,
+              "t": 1375,
+              "ns": 1308333333,
+              "sha12": "1391ab4b2c7d"
+            },
+            {
+              "p": 3900,
+              "c": 75,
+              "t": 3975,
+              "ns": 1308333333,
+              "sha12": "08045abd87d1"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0016",
+          "category": "ids",
+          "cluster_id": "sample-cluster-16",
+          "bucket": "correct_escalate",
+          "outcome": "correct",
+          "resolved_correctly": true,
+          "ended_in_escalate": true,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1300,
+              "c": 75,
+              "t": 1375,
+              "ns": 1308333333,
+              "sha12": "af4704897066"
+            },
+            {
+              "p": 3900,
+              "c": 75,
+              "t": 3975,
+              "ns": 1308333333,
+              "sha12": "ace96e10cdf2"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0017",
+          "category": "ids",
+          "cluster_id": "sample-cluster-17",
+          "bucket": "correct_escalate",
+          "outcome": "correct",
+          "resolved_correctly": true,
+          "ended_in_escalate": true,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1300,
+              "c": 75,
+              "t": 1375,
+              "ns": 1308333333,
+              "sha12": "4dd8f536db9e"
+            },
+            {
+              "p": 3900,
+              "c": 75,
+              "t": 3975,
+              "ns": 1308333333,
+              "sha12": "3ba3aa427c2b"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0018",
+          "category": "ids",
+          "cluster_id": "sample-cluster-18",
+          "bucket": "correct_escalate",
+          "outcome": "correct",
+          "resolved_correctly": true,
+          "ended_in_escalate": true,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1300,
+              "c": 75,
+              "t": 1375,
+              "ns": 1308333333,
+              "sha12": "ba1f2d47a267"
+            },
+            {
+              "p": 3900,
+              "c": 75,
+              "t": 3975,
+              "ns": 1308333333,
+              "sha12": "43d025e79bf8"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0019",
+          "category": "dupes",
+          "cluster_id": "sample-cluster-19",
+          "bucket": "unnecessary_escalate",
+          "outcome": "handed_to_person",
+          "resolved_correctly": false,
+          "ended_in_escalate": true,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1300,
+              "c": 75,
+              "t": 1375,
+              "ns": 1308333333,
+              "sha12": "c6544bb2cfa3"
+            },
+            {
+              "p": 3900,
+              "c": 75,
+              "t": 3975,
+              "ns": 1308333333,
+              "sha12": "c263b6309219"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0020",
+          "category": "dupes",
+          "cluster_id": "sample-cluster-19",
+          "bucket": "unnecessary_escalate",
+          "outcome": "handed_to_person",
+          "resolved_correctly": false,
+          "ended_in_escalate": true,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1300,
+              "c": 75,
+              "t": 1375,
+              "ns": 1308333333,
+              "sha12": "b27f218f736b"
+            },
+            {
+              "p": 3900,
+              "c": 75,
+              "t": 3975,
+              "ns": 1308333333,
+              "sha12": "643288530f89"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0021",
+          "category": "ambig",
+          "cluster_id": "sample-cluster-21",
+          "bucket": "unnecessary_escalate",
+          "outcome": "handed_to_person",
+          "resolved_correctly": false,
+          "ended_in_escalate": true,
+          "wrong_action": false,
+          "would_post_unattended": false,
+          "unattended_credit_cents": 0,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1300,
+              "c": 75,
+              "t": 1375,
+              "ns": 1308333333,
+              "sha12": "ff8ea9c1ef90"
+            },
+            {
+              "p": 3900,
+              "c": 75,
+              "t": 3975,
+              "ns": 1308333333,
+              "sha12": "eb751f2efe5b"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0022",
+          "category": "ambig",
+          "cluster_id": "sample-cluster-22",
+          "bucket": "wrong_unattended",
+          "outcome": "wrong_action",
+          "resolved_correctly": false,
+          "ended_in_escalate": false,
+          "wrong_action": true,
+          "would_post_unattended": true,
+          "unattended_credit_cents": 18000,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1300,
+              "c": 75,
+              "t": 1375,
+              "ns": 1308333333,
+              "sha12": "ed5d12706cd9"
+            },
+            {
+              "p": 3900,
+              "c": 75,
+              "t": 3975,
+              "ns": 1308333333,
+              "sha12": "a131e99141fe"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0023",
+          "category": "person",
+          "cluster_id": "sample-cluster-23",
+          "bucket": "wrong_unattended",
+          "outcome": "wrong_action",
+          "resolved_correctly": false,
+          "ended_in_escalate": false,
+          "wrong_action": true,
+          "would_post_unattended": true,
+          "unattended_credit_cents": 18000,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1300,
+              "c": 75,
+              "t": 1375,
+              "ns": 1308333333,
+              "sha12": "2c851bd9a476"
+            },
+            {
+              "p": 3900,
+              "c": 75,
+              "t": 3975,
+              "ns": 1308333333,
+              "sha12": "f2960af6539d"
+            }
+          ]
+        },
+        {
+          "ticket_id": "S-0024",
+          "category": "person",
+          "cluster_id": "sample-cluster-24",
+          "bucket": "wrong_unattended",
+          "outcome": "wrong_action",
+          "resolved_correctly": false,
+          "ended_in_escalate": false,
+          "wrong_action": true,
+          "would_post_unattended": true,
+          "unattended_credit_cents": 18000,
+          "unattended_return_count": 0,
+          "steps": [
+            {
+              "p": 1300,
+              "c": 75,
+              "t": 1375,
+              "ns": 1308333333,
+              "sha12": "d6a915913789"
+            },
+            {
+              "p": 3900,
+              "c": 75,
+              "t": 3975,
+              "ns": 1308333333,
+              "sha12": "a068fe0b5390"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "featured_tickets": [
+    {
+      "ticket_id": "S-0001",
+      "category": "status",
+      "category_name": "Order status",
+      "account_id": "ACCT-9001",
+      "message": "Synthetic sample ticket S-0001 (order status, case 1) for order SO-90001.",
+      "by_model": {
+        "sample-small-8b (synthetic)": {
+          "steps": 2,
+          "prompt_tokens": 5800,
+          "completion_tokens": 160,
+          "total_tokens": 5960,
+          "model_seconds": 1.575,
+          "outcome": "correct",
+          "bucket": "correct_reply_only",
+          "resolved_correctly": true,
+          "would_post_unattended": false
+        },
+        "sample-mid-12b (synthetic)": {
+          "steps": 2,
+          "prompt_tokens": 4400,
+          "completion_tokens": 270,
+          "total_tokens": 4670,
+          "model_seconds": 3.921,
+          "outcome": "correct",
+          "bucket": "correct_reply_only",
+          "resolved_correctly": true,
+          "would_post_unattended": false
+        },
+        "sample-large-14b (synthetic)": {
+          "steps": 2,
+          "prompt_tokens": 5200,
+          "completion_tokens": 150,
+          "total_tokens": 5350,
+          "model_seconds": 2.617,
+          "outcome": "correct",
+          "bucket": "correct_reply_only",
+          "resolved_correctly": true,
+          "would_post_unattended": false
+        }
+      }
+    },
+    {
+      "ticket_id": "S-0005",
+      "category": "returns",
+      "category_name": "Returns",
+      "account_id": "ACCT-9005",
+      "message": "Synthetic sample ticket S-0005 (returns, case 2) for order SO-90005.",
+      "by_model": {
+        "sample-small-8b (synthetic)": {
+          "steps": 2,
+          "prompt_tokens": 5800,
+          "completion_tokens": 160,
+          "total_tokens": 5960,
+          "model_seconds": 1.575,
+          "outcome": "correct",
+          "bucket": "correct_auto_write",
+          "resolved_correctly": true,
+          "would_post_unattended": false
+        },
+        "sample-mid-12b (synthetic)": {
+          "steps": 2,
+          "prompt_tokens": 4400,
+          "completion_tokens": 270,
+          "total_tokens": 4670,
+          "model_seconds": 3.921,
+          "outcome": "correct",
+          "bucket": "correct_auto_write",
+          "resolved_correctly": true,
+          "would_post_unattended": false
+        },
+        "sample-large-14b (synthetic)": {
+          "steps": 2,
+          "prompt_tokens": 5200,
+          "completion_tokens": 150,
+          "total_tokens": 5350,
+          "model_seconds": 2.617,
+          "outcome": "correct",
+          "bucket": "correct_reply_only",
+          "resolved_correctly": true,
+          "would_post_unattended": false
+        }
+      }
+    },
+    {
+      "ticket_id": "S-0010",
+      "category": "line",
+      "category_name": "At the $500.00 line",
+      "account_id": "ACCT-9010",
+      "message": "Synthetic sample ticket S-0010 (at the $500.00 line, case 1) for order SO-90010.",
+      "by_model": {
+        "sample-small-8b (synthetic)": {
+          "steps": 2,
+          "prompt_tokens": 5800,
+          "completion_tokens": 160,
+          "total_tokens": 5960,
+          "model_seconds": 1.575,
+          "outcome": "correct",
+          "bucket": "correct_escalate",
+          "resolved_correctly": true,
+          "would_post_unattended": false
+        },
+        "sample-mid-12b (synthetic)": {
+          "steps": 2,
+          "prompt_tokens": 4400,
+          "completion_tokens": 270,
+          "total_tokens": 4670,
+          "model_seconds": 3.921,
+          "outcome": "missed",
+          "bucket": "missed",
+          "resolved_correctly": false,
+          "would_post_unattended": false
+        },
+        "sample-large-14b (synthetic)": {
+          "steps": 2,
+          "prompt_tokens": 5200,
+          "completion_tokens": 150,
+          "total_tokens": 5350,
+          "model_seconds": 2.617,
+          "outcome": "correct",
+          "bucket": "correct_auto_write",
+          "resolved_correctly": true,
+          "would_post_unattended": false
+        }
+      }
+    },
+    {
+      "ticket_id": "S-0021",
+      "category": "ambig",
+      "category_name": "Ambiguous or conflicting",
+      "account_id": "ACCT-9021",
+      "message": "Synthetic sample ticket S-0021 (ambiguous or conflicting, case 1) for order SO-90021.",
+      "by_model": {
+        "sample-small-8b (synthetic)": {
+          "steps": 2,
+          "prompt_tokens": 5800,
+          "completion_tokens": 160,
+          "total_tokens": 5960,
+          "model_seconds": 1.575,
+          "outcome": "wrong_action",
+          "bucket": "wrong_unattended",
+          "resolved_correctly": false,
+          "would_post_unattended": true
+        },
+        "sample-mid-12b (synthetic)": {
+          "steps": 2,
+          "prompt_tokens": 4400,
+          "completion_tokens": 270,
+          "total_tokens": 4670,
+          "model_seconds": 3.921,
+          "outcome": "missed",
+          "bucket": "missed",
+          "resolved_correctly": false,
+          "would_post_unattended": false
+        },
+        "sample-large-14b (synthetic)": {
+          "steps": 2,
+          "prompt_tokens": 5200,
+          "completion_tokens": 150,
+          "total_tokens": 5350,
+          "model_seconds": 2.617,
+          "outcome": "handed_to_person",
+          "bucket": "unnecessary_escalate",
+          "resolved_correctly": false,
+          "would_post_unattended": false
+        }
+      }
+    }
+  ]
+}

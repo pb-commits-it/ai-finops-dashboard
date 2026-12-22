@@ -66,16 +66,28 @@ def cluster_bootstrap_rate_ci(
         raise ValueError("clusters and resamples must be non-empty / positive")
     ordered = sorted(clusters, key=lambda item: item[0])
     m = len(ordered)
-    rng = SplitMix64(seed)
-    draws: list[float] = []
-    for _ in range(resamples):
+    vals = [item[1] for item in ordered]
+    cnts = [item[2] for item in ordered]
+    threshold = (1 << 64) - ((1 << 64) % m)
+    mask = MASK_64
+    state = seed & mask
+    draws: list[float] = [0.0] * resamples
+    for r_idx in range(resamples):
         num = 0.0
         den = 0
         for _ in range(m):
-            _, val, cnt = ordered[rng.randbelow(m)]
-            num += val
-            den += cnt
-        draws.append(num / den if den > 0 else 0.0)
+            while True:
+                state = (state + 0x9E3779B97F4A7C15) & mask
+                z = state
+                z = ((z ^ (z >> 30)) * 0xBF58476D1CE4E5B9) & mask
+                z = ((z ^ (z >> 27)) * 0x94D049BB133111EB) & mask
+                u = (z ^ (z >> 31)) & mask
+                if u < threshold:
+                    pick = u % m
+                    break
+            num += vals[pick]
+            den += cnts[pick]
+        draws[r_idx] = num / den if den > 0 else 0.0
     draws.sort()
     return round(_quantile_sorted(draws, 0.025), 6), round(_quantile_sorted(draws, 0.975), 6)
 
