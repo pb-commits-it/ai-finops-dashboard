@@ -24,9 +24,11 @@ export interface SimulatorControlsState {
 export function defaultSimulatorState(
   bundle: DashboardBundle,
 ): SimulatorControlsState {
-  const d = bundle.recordedLedger.defaults;
+  const baseLedger = bundle.recordedLedger ?? bundle.sampleLedger;
+  const d = baseLedger.defaults;
+  const canRec = bundle.recordedLedger !== null && bundle.browserVerified;
   return {
-    mode: bundle.initialMode,
+    mode: canRec ? bundle.initialMode : 'sample',
     gate: true,
     vol: d.daily_tickets,
     wage: d.human_wage_usd_per_hr,
@@ -45,13 +47,17 @@ export function SimulatorView(props: {
   onPatch?: (patch: Partial<SimulatorControlsState>) => void;
 }) {
   const { bundle, onPatch } = props;
-  const d = bundle.recordedLedger.defaults;
+  const canUseRecorded = bundle.recordedLedger !== null && bundle.browserVerified;
+  const baseLedger = bundle.recordedLedger ?? bundle.sampleLedger;
+  const d = baseLedger.defaults;
   const st = props.state ?? defaultSimulatorState(bundle);
   const { mode, gate, vol, wage, handleMin, remed, tdp, kwhRate, hwAmort, tierId } = st;
   const patch = (p: Partial<SimulatorControlsState>) => onPatch?.(p);
 
-  const isRec = mode === 'recorded';
-  const activeLedger = isRec ? bundle.recordedLedger : bundle.sampleLedger;
+  const isRec = canUseRecorded && mode === 'recorded';
+  const effectiveMode: ProvenanceMode = isRec ? 'recorded' : 'sample';
+  const activeLedger =
+    isRec && bundle.recordedLedger ? bundle.recordedLedger : bundle.sampleLedger;
   const tariffsById = Object.fromEntries(
     bundle.tariffsDoc.tariffs.map((t) => [t.id, t]),
   );
@@ -81,16 +87,17 @@ export function SimulatorView(props: {
   const save = humanAnn - bestAnn;
   const pct = ((save / humanAnn) * 100.0).toFixed(1);
   const cHandle = handleMin * (wage / 60.0);
-  const hwContext = isRec
-    ? `on ${bundle.recordedLedger.hardware}`
-    : 'synthetic sample timing (not a hardware run)';
+  const hwContext =
+    isRec && bundle.recordedLedger
+      ? `on ${bundle.recordedLedger.hardware}`
+      : 'synthetic sample timing (not a hardware run)';
   const sampleMeta = bundle.sampleLedger.sample_pack;
 
   return (
     <PageShell
       active="simulator"
       crumb="Simulator"
-      mode={mode}
+      mode={effectiveMode}
       recordedLedger={bundle.recordedLedger}
       fallbackReason={bundle.fallbackReason}
       browserVerified={bundle.browserVerified}
@@ -127,10 +134,15 @@ export function SimulatorView(props: {
             type="button"
             class="mode-btn"
             id="btn-mode-rec"
+            disabled={!canUseRecorded}
             aria-pressed={isRec ? 'true' : 'false'}
-            onClick={() => patch({ mode: 'recorded' })}
+            onClick={() => {
+              if (canUseRecorded) patch({ mode: 'recorded' });
+            }}
           >
-            Recorded #10 bundles (default)
+            {canUseRecorded
+              ? 'Recorded #10 bundles (default)'
+              : 'Recorded #10 bundles (unavailable — fallback active)'}
           </button>
           <button
             type="button"
@@ -154,13 +166,21 @@ export function SimulatorView(props: {
           </h1>
           <p class="lead">
             Adjust daily ticket volume, human specialist wages, parametric GPU
-            watts × electricity rate on{' '}
-            <b data-fact={isRec ? 'hardware' : undefined}>
-              {bundle.recordedLedger.hardware}
-            </b>
+            watts × electricity rate
+            {isRec && bundle.recordedLedger ? (
+              <>
+                {' '}
+                on <b data-fact="hardware">{bundle.recordedLedger.hardware}</b>
+              </>
+            ) : (
+              <>
+                {' '}
+                (<b>synthetic sample timing · not a hardware run</b>)
+              </>
+            )}
             , hosted API tier, and whether under-
             <span data-fact={isRec ? 'policy.threshold' : undefined}>
-              {bundle.recordedLedger.policy.threshold_display}
+              {baseLedger.policy.threshold_display}
             </span>{' '}
             credits and returns are gated by Project 7. All calculations run in
             browser memory; nothing is sent or stored.

@@ -58,6 +58,7 @@
   font: 600 13px/1.2 var(--font-mono);
 }
 .mode-btn[aria-pressed="true"] { background: var(--ck-ink); color: #fff; }
+.mode-btn:disabled { background: #e4e7e0; color: #545f59; border-style: dashed; }
 
 .sim-layout { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 24px; align-items: start; padding: 28px var(--gutter) 48px; }
 .sim-results .tbl-sheet { padding: 18px 18px 20px; }

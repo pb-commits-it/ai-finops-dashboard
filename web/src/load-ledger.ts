@@ -177,20 +177,21 @@ export async function loadDashboardBundle(
   if (requireUpstream) {
     const up = await checkUpstreamManifests(sourcesDoc, fetchFn, subtle);
     upstreamReachable = up.ok;
-    if (!up.ok && !fallbackReason) {
-      fallbackReason = up.reason;
+    if (!up.ok) {
+      recordedLedger = null;
+      if (!fallbackReason) {
+        fallbackReason = up.reason;
+      }
     }
   }
 
-  let initialMode: ProvenanceMode = 'recorded';
-  if (forcedMode) {
-    initialMode = forcedMode;
-  } else if (!recordedLedger || (requireUpstream && !upstreamReachable)) {
-    initialMode = 'sample';
-  }
+  const recordedAvailable = recordedLedger !== null && Boolean(subtle);
+  const initialMode: ProvenanceMode = !recordedAvailable
+    ? 'sample'
+    : (forcedMode ?? 'recorded');
 
   return {
-    recordedLedger: recordedLedger ?? sampleLedger,
+    recordedLedger: recordedAvailable ? recordedLedger : null,
     sampleLedger,
     tariffsDoc,
     sourcesDoc,

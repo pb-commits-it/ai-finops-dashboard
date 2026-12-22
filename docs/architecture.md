@@ -42,7 +42,7 @@ All three runs used `llama-server` (`llama.cpp/0.4.1-dev-26394b4`), `Q4_K_M` GGU
 
 - **`measured` (`MEASURED · #10 SHA`):** Prompt/completion tokens from streamed SSE `usage` chunks, monotonic step/attempt durations (`client-monotonic`), peak VRAM, ticket outcomes (`support.ticket-score.v1`), and proposed credit cents / return counts.
 - **`published_tariff` (`TARIFF · 2026-12-21`):** Versioned `tariffs/cloud-pricing.v1.json` provider/model slugs, prompt & completion `$/1M tokens`, snapshot date, and public source URL ([`005`](adr/005-pinned-cloud-tariff-schedule.md)).
-- **`scenario_parameter` (`PARAMETRIC · SLIDER`):** Visitor-adjustable TDP watts, `$/kWh`, hardware amortization, human specialist wage, handle/review minutes, remediation `$/incident`, daily volume, and `< $500.00` write-gating mode.
+- **`scenario_parameter` (`PARAMETRIC · SLIDER`):** Visitor-adjustable TDP watts, `$/kWh`, hardware amortization, human specialist wage, handle minutes (with `1.5 min` approval-gate review parameter), remediation `$/incident`, daily volume, and `< $500.00` write-gating mode.
 
 ### 4.2 Honest energy handling (`payload.energy = []`)
 

@@ -19,6 +19,7 @@ const SUPPORT_PREFIX = '/support/ai-finops-dashboard';
 
 export function startUiTestServer(distDir) {
   let upstreamMode = '503'; // '503' | 'tampered'
+  let ledgerMode = 'ok'; // 'ok' | '404'
 
   return new Promise((resolveServer, rejectServer) => {
     const server = createServer((req, res) => {
@@ -60,6 +61,11 @@ export function startUiTestServer(distDir) {
           rel = `/${rel.slice(SUPPORT_PREFIX.length + 1)}`;
         }
         if (rel === '/') rel = '/index.html';
+        if (ledgerMode === '404' && rel.endsWith('/srh-run2.view.v1.json')) {
+          res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+          res.end('Simulated missing recorded ledger');
+          return;
+        }
 
         const safeRel = normalize(rel).replace(/^(\.\.(\/|\\|$))+/, '');
         const filePath = join(distDir, safeRel);
@@ -112,6 +118,9 @@ export function startUiTestServer(distDir) {
         baseUrl: `http://127.0.0.1:${addr.port}`,
         setUpstreamMode(next) {
           upstreamMode = next;
+        },
+        setLedgerMode(next) {
+          ledgerMode = next;
         },
       });
     });

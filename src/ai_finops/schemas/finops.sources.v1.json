@@ -38,7 +38,15 @@
           "manifest_url",
           "release_url",
           "peak_vram_mib",
-          "peak_vram_bytes"
+          "peak_vram_bytes",
+          "requests_count",
+          "prompt_tokens",
+          "completion_tokens",
+          "engine_tokens",
+          "model_seconds",
+          "resolved_correctly",
+          "would_post_unattended",
+          "missed_count"
         ],
         "properties": {
           "model_id": { "type": "string", "minLength": 1 },
@@ -46,7 +54,15 @@
           "manifest_url": { "type": "string", "pattern": "^/support/shadow-replay-harness/" },
           "release_url": { "type": "string", "pattern": "^/support/shadow-replay-harness/" },
           "peak_vram_mib": { "type": "integer", "minimum": 1 },
-          "peak_vram_bytes": { "type": "integer", "minimum": 1 }
+          "peak_vram_bytes": { "type": "integer", "minimum": 1 },
+          "requests_count": { "type": "integer", "minimum": 1 },
+          "prompt_tokens": { "type": "integer", "minimum": 1 },
+          "completion_tokens": { "type": "integer", "minimum": 1 },
+          "engine_tokens": { "type": "integer", "minimum": 1 },
+          "model_seconds": { "type": "number", "exclusiveMinimum": 0 },
+          "resolved_correctly": { "type": "integer", "minimum": 0 },
+          "would_post_unattended": { "type": "integer", "minimum": 0 },
+          "missed_count": { "type": "integer", "minimum": 0 }
         }
       }
     }

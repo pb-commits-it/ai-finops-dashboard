@@ -272,7 +272,7 @@ export interface GoldenVectorsDoc {
 }
 
 export interface DashboardBundle {
-  recordedLedger: FinopsLedgerDoc;
+  recordedLedger: FinopsLedgerDoc | null;
   sampleLedger: FinopsLedgerDoc;
   tariffsDoc: TariffsDoc;
   sourcesDoc: SourcesDoc;

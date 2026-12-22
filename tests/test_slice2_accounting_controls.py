@@ -112,7 +112,7 @@ def test_qwen14b_exact_cent_and_energy_accounting() -> None:
 def test_negative_controls_and_cli_gate() -> None:
     receipt = run_accounting_controls(ROOT / "tariffs/cloud-pricing.v1.json")
     assert receipt["all_passed"] is True
-    assert len(receipt["negative_controls"]) == 5
+    assert len(receipt["negative_controls"]) == 6
     assert all(c["rejected_as_expected"] for c in receipt["negative_controls"])
     assert main(["controls", "--check"]) == 0
 

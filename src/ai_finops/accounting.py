@@ -286,6 +286,60 @@ def verify_desk_accounting_integrity(
             )
 
 
+def verify_source_anchor(
+    model_entry: Mapping[str, Any],
+    source_anchor: Mapping[str, Any],
+) -> None:
+    mid = str(model_entry["model_id"])
+    checks = [
+        ("model_id", str(model_entry["model_id"]), str(source_anchor["model_id"])),
+        (
+            "manifest_sha256",
+            str(model_entry["manifest_sha256"]),
+            str(source_anchor["manifest_sha256"]),
+        ),
+        (
+            "requests_count",
+            int(model_entry["requests_count"]),
+            int(source_anchor["requests_count"]),
+        ),
+        ("prompt_tokens", int(model_entry["prompt_tokens"]), int(source_anchor["prompt_tokens"])),
+        (
+            "completion_tokens",
+            int(model_entry["completion_tokens"]),
+            int(source_anchor["completion_tokens"]),
+        ),
+        (
+            "total_engine_tokens",
+            int(model_entry["total_engine_tokens"]),
+            int(source_anchor["engine_tokens"]),
+        ),
+        (
+            "resolved_correctly",
+            int(model_entry["resolved_correctly"]),
+            int(source_anchor["resolved_correctly"]),
+        ),
+        (
+            "would_post_unattended",
+            int(model_entry["would_post_unattended"]),
+            int(source_anchor["would_post_unattended"]),
+        ),
+        ("missed_count", int(model_entry["missed_count"]), int(source_anchor["missed_count"])),
+    ]
+    for label, got, want in checks:
+        if got != want:
+            raise AccountingError(
+                f"Pinned sources anchor mismatch on {mid}[{label}]: got {got!r}, expected {want!r}"
+            )
+    got_sec = round(float(model_entry["model_seconds_exact"]), 4)
+    want_sec = round(float(source_anchor["model_seconds"]), 4)
+    if got_sec != want_sec:
+        raise AccountingError(
+            f"Pinned sources anchor mismatch on {mid}[model_seconds]: "
+            f"got {got_sec}, expected {want_sec}"
+        )
+
+
 def generate_golden_vectors(
     models: Sequence[Mapping[str, Any]],
     tariffs: Sequence[Mapping[str, Any]],
@@ -293,22 +347,28 @@ def generate_golden_vectors(
     count: int = 50,
 ) -> list[dict[str, Any]]:
     volumes = [25, 50, 100, 250, 500, 750, 1000]
+    days_list = [250, 260, 300, 365]
     wages = [20.0, 28.0, 36.0, 48.0, 60.0, 75.0]
     handles = [3.0, 5.5, 8.0, 12.0, 16.5, 20.0]
+    reviews = [0.5, 1.0, 1.5, 2.5, 4.0]
     remeds = [0.0, 25.0, 65.0, 120.0, 200.0]
     tdps = [100, 180, 250, 300, 350]
     kwhs = [0.06, 0.10, 0.14, 0.22, 0.35]
     hws = [0.0, 0.08, 0.12, 0.36, 1.00]
+    n_m = len(models)
+    n_t = len(tariffs)
     vectors: list[dict[str, Any]] = []
     for idx in range(count):
-        m = models[idx % len(models)]
-        tf = tariffs[idx % len(tariffs)]
-        gate = idx % 2 == 0
+        m = models[idx % n_m]
+        tf = tariffs[((idx // n_m) + idx * 5) % n_t]
+        gate = ((idx // n_m) + idx) % 2 == 0
         p = {
             **DEFAULT_SCENARIO_PARAMS,
             "daily_tickets": volumes[idx % len(volumes)],
+            "operating_days_per_year": days_list[(idx * 3) % len(days_list)],
             "human_wage_usd_per_hr": wages[(idx * 3) % len(wages)],
             "human_handle_minutes": handles[(idx * 5) % len(handles)],
+            "approval_review_minutes": reviews[(idx * 2) % len(reviews)],
             "unattended_remediation_usd": remeds[(idx * 2) % len(remeds)],
             "gpu_tdp_watts": tdps[(idx * 4) % len(tdps)],
             "electricity_usd_per_kwh": kwhs[(idx * 3) % len(kwhs)],

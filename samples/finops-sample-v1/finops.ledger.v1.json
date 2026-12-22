@@ -14,7 +14,7 @@
     "client": "Cotter & Key",
     "engagement": "Engagement A · Cotter & Key"
   },
-  "hardware": "one 12 GB RTX 5070",
+  "hardware": "synthetic sample timing (no hardware run)",
   "policy": {
     "id": "support-policy.v1",
     "sha256": "26c4399f7ccf2b47cc7e509ffcc37d9e20f37888f7af7b194c0b23a68373f195",

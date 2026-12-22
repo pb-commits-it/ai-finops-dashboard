@@ -1,8 +1,8 @@
 {
   "schema": "finops.projection-receipt.v1",
   "ledger_path": "samples/finops-sample-v1/finops.ledger.v1.json",
-  "ledger_sha256": "358d4c2eab4b24ae2efd6023565e15c3fc5af87e545c34ea8c27ce36ce92c89f",
-  "ledger_bytes": 94739,
+  "ledger_sha256": "f1935dc1ba2d3363003f87b5e00c4a51b3aa9de1ad0caffaa07dbd49f7fb131c",
+  "ledger_bytes": 94762,
   "tariffs_sha256": "918d3dd13947ce1d4b048300fef4d12c3a9b5ff2ad5222b04677c6b4d6cca689",
   "source_manifests": [
     {

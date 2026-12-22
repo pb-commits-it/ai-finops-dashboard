@@ -69,9 +69,13 @@ const BUCKET_DEFS: Array<{
 
 export function MethodView(props: { bundle: DashboardBundle }) {
   const { bundle } = props;
-  const mode = bundle.initialMode;
-  const isRec = mode === 'recorded';
-  const ledger = isRec ? bundle.recordedLedger : bundle.sampleLedger;
+  const isRec =
+    bundle.initialMode === 'recorded' &&
+    bundle.recordedLedger !== null &&
+    bundle.browserVerified;
+  const mode = isRec ? 'recorded' : 'sample';
+  const ledger =
+    isRec && bundle.recordedLedger ? bundle.recordedLedger : bundle.sampleLedger;
   const [q8, nemo, q14] = ledger.models;
   const denom = q14.ticket_count;
 

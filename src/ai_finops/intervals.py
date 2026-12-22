@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import functools
 import math
 from collections.abc import Sequence
 
@@ -55,16 +56,12 @@ def _quantile_sorted(vals: list[float], q: float) -> float:
     return vals[lo_idx] * (1.0 - frac) + vals[hi_idx] * frac
 
 
-def cluster_bootstrap_rate_ci(
-    clusters: Sequence[tuple[str, float, int]],
-    *,
-    resamples: int = 10_000,
-    seed: int = 20261221,
+@functools.lru_cache(maxsize=64)
+def _cached_cluster_bootstrap(
+    ordered: tuple[tuple[str, float, int], ...],
+    resamples: int,
+    seed: int,
 ) -> tuple[float, float]:
-    """Bootstrap ratio sum(value_c) / sum(count_c) over scenario clusters."""
-    if not clusters or resamples <= 0:
-        raise ValueError("clusters and resamples must be non-empty / positive")
-    ordered = sorted(clusters, key=lambda item: item[0])
     m = len(ordered)
     vals = [item[1] for item in ordered]
     cnts = [item[2] for item in ordered]
@@ -90,6 +87,19 @@ def cluster_bootstrap_rate_ci(
         draws[r_idx] = num / den if den > 0 else 0.0
     draws.sort()
     return round(_quantile_sorted(draws, 0.025), 6), round(_quantile_sorted(draws, 0.975), 6)
+
+
+def cluster_bootstrap_rate_ci(
+    clusters: Sequence[tuple[str, float, int]],
+    *,
+    resamples: int = 10_000,
+    seed: int = 20261221,
+) -> tuple[float, float]:
+    """Bootstrap ratio sum(value_c) / sum(count_c) over scenario clusters."""
+    if not clusters or resamples <= 0:
+        raise ValueError("clusters and resamples must be non-empty / positive")
+    ordered = tuple(sorted(clusters, key=lambda item: item[0]))
+    return _cached_cluster_bootstrap(ordered, resamples, seed)
 
 
 def wider_proportion_ci_95(

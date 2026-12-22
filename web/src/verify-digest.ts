@@ -16,14 +16,17 @@ export async function sha256Hex(
 export async function verifySha256Hex(
   bytes: Uint8Array,
   expectedSha256: string,
-  subtleImpl?: SubtleCrypto,
+  ...subtleArgs: [SubtleCrypto | undefined] | []
 ): Promise<string> {
   if (!/^[0-9a-f]{64}$/.test(expectedSha256)) {
     throw new Error(`Invalid expected SHA-256 pin: ${expectedSha256}`);
   }
-  const subtle = subtleImpl ?? globalThis.crypto?.subtle;
+  const subtle =
+    subtleArgs.length > 0 ? subtleArgs[0] : globalThis.crypto?.subtle;
   if (!subtle) {
-    return expectedSha256;
+    throw new Error(
+      'WebCrypto SHA-256 unavailable; refusing unverified JSON hydration',
+    );
   }
   const actual = await sha256Hex(bytes, subtle);
   if (actual !== expectedSha256) {

@@ -40,7 +40,12 @@
         "engagement": { "type": "string", "minLength": 1 }
       }
     },
-    "hardware": { "const": "one 12 GB RTX 5070" },
+    "hardware": {
+      "enum": [
+        "one 12 GB RTX 5070",
+        "synthetic sample timing (no hardware run)"
+      ]
+    },
     "policy": {
       "type": "object",
       "additionalProperties": false,

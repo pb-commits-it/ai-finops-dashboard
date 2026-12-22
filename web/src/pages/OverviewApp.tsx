@@ -134,9 +134,13 @@ function ModelEconCard(props: {
 
 export function OverviewView(props: { bundle: DashboardBundle }) {
   const { bundle } = props;
-  const mode = bundle.initialMode;
-  const isRec = mode === 'recorded';
-  const ledger = isRec ? bundle.recordedLedger : bundle.sampleLedger;
+  const isRec =
+    bundle.initialMode === 'recorded' &&
+    bundle.recordedLedger !== null &&
+    bundle.browserVerified;
+  const mode = isRec ? 'recorded' : 'sample';
+  const ledger =
+    isRec && bundle.recordedLedger ? bundle.recordedLedger : bundle.sampleLedger;
   const [m0, m1, m2] = ledger.models;
   const d = ledger.defaults;
   const localInf = m2.finops_policy_v1.inference_usd;
