@@ -1,5 +1,11 @@
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  existsSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -46,10 +52,23 @@ async function run() {
     requireUpstreamManifests: false,
   });
 
+  const assetFonts = readdirSync(resolve(distDir, 'assets'))
+    .filter((f) => f.endsWith('.woff2'))
+    .sort();
+  const preloadTags = assetFonts
+    .map(
+      (f) =>
+        `<link rel="preload" href="./assets/${f}" as="font" type="font/woff2" crossorigin />`,
+    )
+    .join('\n    ');
+
   const screens = mod.renderAllScreens(bundle);
   for (const [file, markup] of Object.entries(screens)) {
     const htmlPath = resolve(distDir, file);
-    const tpl = readFileSync(htmlPath, 'utf8');
+    const tpl = readFileSync(htmlPath, 'utf8').replace(
+      '</head>',
+      () => `    ${preloadTags}\n  </head>`,
+    );
     writeFileSync(
       htmlPath,
       mod.injectPrerenderedMarkup(tpl, markup, pins),

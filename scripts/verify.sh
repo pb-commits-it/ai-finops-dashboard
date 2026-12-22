@@ -16,5 +16,6 @@ if [ ! -d node_modules ]; then
 fi
 npm run check
 rm -rf dist web/public .build
+./scripts/walkthrough.sh --check >/dev/null
 uv build --no-sources
 rm -rf dist

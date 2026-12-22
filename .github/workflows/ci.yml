@@ -170,16 +170,39 @@
         }
       ]
     },
+    "ui-verify": {
+      "runs-on": "ubuntu-22.04",
+      "steps": [
+        {
+          "uses": "actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "with": {
+            "fetch-depth": 0,
+            "persist-credentials": false,
+            "ref": "${{ github.event.pull_request.head.sha || github.sha }}"
+          }
+        },
+        {
+          "uses": "actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "with": {
+            "node-version-file": ".node-version"
+          }
+        },
+        {
+          "run": "npm ci --ignore-scripts --no-audit --no-fund\nnpm run test\nnpm run build\nnpm run verify:ui"
+        }
+      ]
+    },
     "tests": {
       "runs-on": "ubuntu-22.04",
       "steps": [
         {
-          "run": "test \"${{ needs.python-tests.result }}\" = success && test \"${{ needs.clean-clone.result }}\" = success"
+          "run": "test \"${{ needs.python-tests.result }}\" = success && test \"${{ needs.clean-clone.result }}\" = success && test \"${{ needs.ui-verify.result }}\" = success"
         }
       ],
       "needs": [
         "python-tests",
-        "clean-clone"
+        "clean-clone",
+        "ui-verify"
       ],
       "if": "${{ always() }}"
     },
