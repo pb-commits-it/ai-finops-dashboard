@@ -298,7 +298,7 @@ def compile_sample_ledger(*, sample_dir: Path, tariffs_path: Path) -> dict[str, 
             "client": "Cotter & Key",
             "engagement": "Engagement A · Cotter & Key",
         },
-        "hardware": "one 12 GB RTX 5070",
+        "hardware": "synthetic sample timing (no hardware run)",
         "policy": {
             "id": "support-policy.v1",
             "sha256": POLICY_V1_SHA256,

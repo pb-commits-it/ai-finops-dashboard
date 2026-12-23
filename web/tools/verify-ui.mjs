@@ -72,7 +72,8 @@ async function run() {
   const outDir = outArg ? resolve(outArg) : null;
   if (outDir) mkdirSync(outDir, { recursive: true });
 
-  const { server, baseUrl, setUpstreamMode } = await startUiTestServer(distDir);
+  const { server, baseUrl, setUpstreamMode, setLedgerMode } =
+    await startUiTestServer(distDir);
   const browser = await puppeteer.launch({
     executablePath: findChromeExecutable(),
     headless: true,
@@ -337,15 +338,51 @@ async function run() {
       const r = await fetch('/support/ai-finops-dashboard/api/v1/status');
       return r.status;
     });
+
+    // M1 E2E regression: blocked recorded ledger + ?mode=recorded + clicking #btn-mode-rec
+    setLedgerMode('404');
+    await e2ePage.goto(`${baseUrl}/simulator.html?mode=recorded`, {
+      waitUntil: 'networkidle0',
+    });
+    const m1BeforeClick = await e2ePage.evaluate(() => ({
+      provKind: document.querySelector('#prov-kind')?.textContent?.trim() ?? '',
+      badge: document.querySelector('#prov-badge-primary')?.textContent?.trim() ?? '',
+      recBtnDisabled: Boolean(document.querySelector('#btn-mode-rec')?.disabled),
+      bestLbl: document.querySelector('#sim-best-lbl')?.textContent?.trim() ?? '',
+    }));
+    await e2ePage.click('#btn-mode-rec').catch(() => {});
+    const m1AfterClick = await e2ePage.evaluate(() => ({
+      provKind: document.querySelector('#prov-kind')?.textContent?.trim() ?? '',
+      badge: document.querySelector('#prov-badge-primary')?.textContent?.trim() ?? '',
+      provStrip: document.querySelector('.prov-strip')?.innerText?.replace(/\s+/g, ' ').trim() ?? '',
+    }));
+    setLedgerMode('ok');
     await e2ePage.close();
+
+    const m1Ok =
+      m1BeforeClick.provKind === 'Sample data · not a model run' &&
+      m1BeforeClick.badge === 'Sample · example-run.v1' &&
+      m1BeforeClick.recBtnDisabled === true &&
+      m1BeforeClick.bestLbl.includes('sample-large-14b (synthetic)') &&
+      m1AfterClick.provKind === 'Sample data · not a model run' &&
+      m1AfterClick.badge === 'Sample · example-run.v1' &&
+      !/Recorded model run/i.test(m1AfterClick.provStrip) &&
+      !/Measured · #10 SHA/i.test(m1AfterClick.provStrip);
 
     const e2eOk =
       blocked503.provKind === 'Sample data · not a model run' &&
       blocked503.badge === 'Sample · example-run.v1' &&
       blocked503.banner.includes('Sample data · standalone fallback') &&
       tampered200.provKind === 'Sample data · not a model run' &&
-      apiStatus === 404;
-    summary.cohostedFallbackE2E = { pass: e2eOk, blocked503, tampered200, apiStatus };
+      apiStatus === 404 &&
+      m1Ok;
+    summary.cohostedFallbackE2E = {
+      pass: e2eOk,
+      blocked503,
+      tampered200,
+      apiStatus,
+      missingLedgerForcedRecordedM1: { pass: m1Ok, beforeClick: m1BeforeClick, afterClick: m1AfterClick },
+    };
     if (!e2eOk) {
       summary.failures.push(`Co-hosted #10 fallback E2E failed: ${JSON.stringify(summary.cohostedFallbackE2E)}`);
     }

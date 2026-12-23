@@ -6,9 +6,9 @@ export function PageShell(props: {
   active: PageId;
   crumb: string;
   mode: ProvenanceMode;
-  recordedLedger: FinopsLedgerDoc;
+  recordedLedger: FinopsLedgerDoc | null;
   fallbackReason?: string | null;
-  browserVerified?: boolean;
+  browserVerified: boolean;
   children: ComponentChildren;
 }) {
   const {
@@ -17,11 +17,12 @@ export function PageShell(props: {
     mode,
     recordedLedger,
     fallbackReason,
-    browserVerified = true,
+    browserVerified,
     children,
   } = props;
-  const isRec = mode === 'recorded';
-  const heldOutCount = recordedLedger.upstream_p10?.held_out_tickets ?? 300;
+  const isRec =
+    mode === 'recorded' && recordedLedger !== null && browserVerified;
+  const heldOutCount = recordedLedger?.upstream_p10?.held_out_tickets ?? 300;
   const modeSuffix = isRec ? '' : '?mode=sample';
 
   return (
@@ -108,7 +109,7 @@ export function PageShell(props: {
           <strong id="prov-kind">
             {isRec ? 'Recorded model run' : 'Sample data · not a model run'}
           </strong>
-          {isRec ? (
+          {isRec && recordedLedger ? (
             <span id="prov-rec-detail">
               2026-12-19 UTC ·{' '}
               <span data-fact="hardware">{recordedLedger.hardware}</span> ·{' '}

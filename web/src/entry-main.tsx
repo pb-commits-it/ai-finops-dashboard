@@ -25,6 +25,10 @@ async function bootstrap(): Promise<void> {
   if (typeof document === 'undefined') return;
   const root = document.getElementById('app');
   if (!root) return;
+  // S1 fail-closed: if WebCrypto SHA-256 is unavailable, keep build-verified prerendered HTML intact.
+  if (!globalThis.crypto?.subtle) {
+    return;
+  }
   const rawPage = document.body.dataset.page ?? 'overview';
   const page: PageId =
     rawPage === 'tokens-latency' ||

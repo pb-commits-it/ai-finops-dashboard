@@ -15,7 +15,15 @@
       "manifest_url": "/support/shadow-replay-harness/bundles/236da7c002d0cd3f03c1938a92e70f956d369e8fd185727b11806da40d405cbb/manifest.json",
       "release_url": "/support/shadow-replay-harness/bundles/236da7c002d0cd3f03c1938a92e70f956d369e8fd185727b11806da40d405cbb/release.json",
       "peak_vram_mib": 5932,
-      "peak_vram_bytes": 6220152832
+      "peak_vram_bytes": 6220152832,
+      "requests_count": 1087,
+      "prompt_tokens": 1777971,
+      "completion_tokens": 48063,
+      "engine_tokens": 1826034,
+      "model_seconds": 472.229,
+      "resolved_correctly": 120,
+      "would_post_unattended": 81,
+      "missed_count": 42
     },
     {
       "model_id": "Mistral-Nemo-Instruct-2407",
@@ -23,7 +31,15 @@
       "manifest_url": "/support/shadow-replay-harness/bundles/4762b6ed6dc9d7e88365cb8648f6521f9bd7763660e518adccb60b1a996e3d5d/manifest.json",
       "release_url": "/support/shadow-replay-harness/bundles/4762b6ed6dc9d7e88365cb8648f6521f9bd7763660e518adccb60b1a996e3d5d/release.json",
       "peak_vram_mib": 8388,
-      "peak_vram_bytes": 8795455488
+      "peak_vram_bytes": 8795455488,
+      "requests_count": 955,
+      "prompt_tokens": 1327088,
+      "completion_tokens": 80987,
+      "engine_tokens": 1408075,
+      "model_seconds": 1176.5884,
+      "resolved_correctly": 102,
+      "would_post_unattended": 30,
+      "missed_count": 148
     },
     {
       "model_id": "Qwen3-14B",
@@ -31,7 +47,15 @@
       "manifest_url": "/support/shadow-replay-harness/bundles/27f381008b36600216b47896da23775a8f3b2afd8ec53cc978714afe62fa494b/manifest.json",
       "release_url": "/support/shadow-replay-harness/bundles/27f381008b36600216b47896da23775a8f3b2afd8ec53cc978714afe62fa494b/release.json",
       "peak_vram_mib": 9808,
-      "peak_vram_bytes": 10284433408
+      "peak_vram_bytes": 10284433408,
+      "requests_count": 964,
+      "prompt_tokens": 1567619,
+      "completion_tokens": 45505,
+      "engine_tokens": 1613124,
+      "model_seconds": 785.4005,
+      "resolved_correctly": 226,
+      "would_post_unattended": 36,
+      "missed_count": 2
     }
   ]
 }

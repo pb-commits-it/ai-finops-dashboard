@@ -11,6 +11,7 @@ from ai_finops.accounting import (
     compute_finops_summary,
     validate_energy_provenance,
     verify_desk_accounting_integrity,
+    verify_source_anchor,
 )
 from ai_finops.canonical import AccountingError
 from ai_finops.tariffs import load_and_verify_tariffs, validate_tariffs_doc
@@ -154,8 +155,43 @@ def run_accounting_controls(tariffs_path: Path) -> dict[str, Any]:
         bad_doc["tariffs"][0]["counterfactual_kind"] = "measured_cloud_accuracy"
         validate_tariffs_doc(bad_doc)
 
+    # Negative Control 6: Consistent step/token drop rewritten across ledger fields
+    def _nc_consistent_step_drop() -> None:
+        anchor = {
+            "model_id": "control-ref-14b",
+            "manifest_sha256": "a" * 64,
+            "requests_count": 900,
+            "prompt_tokens": 1_500_000,
+            "completion_tokens": 50_000,
+            "engine_tokens": 1_550_000,
+            "model_seconds": 720.0,
+            "resolved_correctly": 220,
+            "would_post_unattended": 30,
+            "missed_count": 10,
+        }
+        dropped_consistent = {
+            **base,
+            "manifest_sha256": "a" * 64,
+            "requests_count": 899,
+            "loop_prompt_tokens": 1_095_000,
+            "prompt_tokens": 1_495_000,
+            "completion_tokens": 49_900,
+            "total_engine_tokens": 1_544_900,
+            "model_seconds_exact": 719.2,
+            "model_seconds": 719.2,
+        }
+        # Internally consistent (passes verify_desk_accounting_integrity), caught by source anchor!
+        recomputed_gated = compute_finops_summary(
+            dropped_consistent, DEFAULT_SCENARIO_PARAMS, gate_under_500=True
+        )
+        verify_desk_accounting_integrity(
+            dropped_consistent, DEFAULT_SCENARIO_PARAMS, recomputed_gated
+        )
+        verify_source_anchor(dropped_consistent, anchor)
+
     negatives = [
         _expect_rejection("dropped_retry_tokens", _nc_dropped_retry),
+        _expect_rejection("consistent_step_token_drop", _nc_consistent_step_drop),
         _expect_rejection("uncounted_escalation_minutes", _nc_uncounted_escalation),
         _expect_rejection("silent_cent_rounding", _nc_silent_cent_rounding),
         _expect_rejection("fabricated_measured_energy", _nc_fabricated_energy),

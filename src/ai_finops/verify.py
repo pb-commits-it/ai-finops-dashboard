@@ -12,6 +12,7 @@ from ai_finops.accounting import (
     compute_finops_summary,
     validate_energy_provenance,
     verify_desk_accounting_integrity,
+    verify_source_anchor,
 )
 from ai_finops.canonical import AccountingError, parse_strict_json, sha256_hex, validate_schema
 from ai_finops.compile import compile_recorded_ledger, compile_sample_ledger
@@ -134,10 +135,13 @@ def verify_all(
     rec_ledger = _verify_receipt_binding(ledger_path, receipt_path, tariffs_sha)
     rec_stats = verify_ledger_document(rec_ledger, tariffs_list)
 
-    pinned_shas = [str(s["manifest_sha256"]) for s in sources_doc["subject_bundles"]]
+    pinned_bundles = sources_doc["subject_bundles"]
+    pinned_shas = [str(s["manifest_sha256"]) for s in pinned_bundles]
     ledger_shas = [str(m["manifest_sha256"]) for m in rec_ledger["models"]]
     if ledger_shas != pinned_shas:
         raise AccountingError(f"Ledger model SHAs {ledger_shas} != pinned sources {pinned_shas}")
+    for model_entry, src_anchor in zip(rec_ledger["models"], pinned_bundles, strict=True):
+        verify_source_anchor(model_entry, src_anchor)
 
     smp_ledger_path = sample_dir / "finops.ledger.v1.json"
     smp_receipt_path = sample_dir / "finops.receipt.v1.json"

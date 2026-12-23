@@ -165,9 +165,13 @@ export function TokensLatencyView(props: {
   onSelectKey?: (next: 'q14' | 'q8' | 'nemo') => void;
 }) {
   const { bundle, selectedKey = 'q14', onSelectKey } = props;
-  const mode = bundle.initialMode;
-  const isRec = mode === 'recorded';
-  const ledger = isRec ? bundle.recordedLedger : bundle.sampleLedger;
+  const isRec =
+    bundle.initialMode === 'recorded' &&
+    bundle.recordedLedger !== null &&
+    bundle.browserVerified;
+  const mode = isRec ? 'recorded' : 'sample';
+  const ledger =
+    isRec && bundle.recordedLedger ? bundle.recordedLedger : bundle.sampleLedger;
   const [q8, nemo, q14] = ledger.models;
   const totalSse = q8.requests_count + nemo.requests_count + q14.requests_count;
 

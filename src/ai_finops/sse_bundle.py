@@ -51,9 +51,15 @@ def parse_sse_usage_bytes(raw_sse: bytes, rel_path: str) -> tuple[int, int, int]
         obj = parse_strict_json(payload)
         if isinstance(obj, dict) and isinstance(obj.get("usage"), dict):
             u = obj["usage"]
-            prompt = int(u.get("prompt_tokens", 0) or 0)
-            comp = int(u.get("completion_tokens", 0) or 0)
-            total = int(u.get("total_tokens", 0) or 0)
+            for req_key in ("prompt_tokens", "completion_tokens", "total_tokens"):
+                raw_v = u.get(req_key)
+                if isinstance(raw_v, bool) or not isinstance(raw_v, int) or raw_v < 0:
+                    raise AccountingError(
+                        f"SSE body {rel_path} usage missing or non-integer {req_key}"
+                    )
+            prompt = int(u["prompt_tokens"])
+            comp = int(u["completion_tokens"])
+            total = int(u["total_tokens"])
             found_usage = True
     if not saw_done or not found_usage:
         raise AccountingError(f"SSE body {rel_path} missing [DONE] or usage chunk")
@@ -227,7 +233,10 @@ def aggregate_tickets_ledger(
             ca["ns"] += ns
 
         tk_sec = tk_ns / 1e9
-        tk_inf = ((tk_sec * 250.0) / 3_600_000.0) * 0.14 + (tk_sec / 3600.0) * 0.12
+        tdp_w = float(DEFAULT_SCENARIO_PARAMS["gpu_tdp_watts"])
+        r_kwh = float(DEFAULT_SCENARIO_PARAMS["electricity_usd_per_kwh"])
+        r_hw = float(DEFAULT_SCENARIO_PARAMS["gpu_amort_usd_per_active_hr"])
+        tk_inf = ((tk_sec * tdp_w) / 3_600_000.0) * r_kwh + (tk_sec / 3600.0) * r_hw
         tk_gated_labor = (
             c_review
             if bkey in ("correct_auto_write", "correct_held_write")
