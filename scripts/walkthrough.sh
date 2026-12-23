@@ -2,11 +2,11 @@
 # Standalone one-command local walkthrough for ai-finops-dashboard.
 # Binds strictly to 127.0.0.1 and cleans up all temporary build state on exit.
 set -eu
-export PATH="$PATH:/Library/Frameworks/Python.framework/Versions/3.13/bin:/opt/homebrew/bin:/usr/local/bin"
 
 mode=${1:-serve}
 port=${PORT:-8709}
 root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+export UV_PYTHON_INSTALL_DIR="$root/.toolchain/python"
 state=$(mktemp -d "${TMPDIR:-/tmp}/ai-finops-walkthrough.XXXXXX")
 server=""
 
@@ -33,7 +33,7 @@ trap 'stop; trap - EXIT; exit 143' TERM
 cd "$root"
 run_py -m ai_finops.cli verify --strict >/dev/null
 if [ ! -d node_modules ]; then
-  npm ci --ignore-scripts --no-audit --no-fund --silent
+  npm ci --include=dev --ignore-scripts --no-audit --no-fund --silent
 fi
 npm run --silent build >/dev/null
 cp -R dist "$state/dist"
