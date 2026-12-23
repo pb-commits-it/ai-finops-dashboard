@@ -1,4 +1,4 @@
-import { render } from 'preact';
+import { hydrate, render } from 'preact';
 import { loadDashboardBundle } from './load-ledger.ts';
 import { MethodView } from './pages/MethodApp.tsx';
 import { OverviewView } from './pages/OverviewApp.tsx';
@@ -33,7 +33,12 @@ async function bootstrap(): Promise<void> {
       ? rawPage
       : 'overview';
   const bundle = await loadDashboardBundle();
-  render(<AppDispatcher page={page} bundle={bundle} />, root);
+  const vnode = <AppDispatcher page={page} bundle={bundle} />;
+  if (root.firstElementChild && bundle.initialMode === 'recorded') {
+    hydrate(vnode, root);
+  } else {
+    render(vnode, root);
+  }
 }
 
 void bootstrap();
