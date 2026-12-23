@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 790" width="1200" height="790" role="img" aria-labelledby="a09-t a09-d">
+<title id="a09-t">Project 9 ai-finops-dashboard: verified inputs, offline FinOps compiler, and static browser dashboard</title>
+<desc id="a09-d">Three lanes. Lane 1, Pinned Inputs: Project 10 recorded bundles on one 12 GB RTX 5070 (Qwen3-8B 236da7c0, Mistral-Nemo 4762b6ed, Qwen3-14B 27f38100, 300 synthetic tickets each, payload.energy empty), versioned public cloud API tariffs (2026-12-21), and standalone sample logs (field.example-run.v1, 24 synthetic tickets). Lane 2, Offline and CI Compiler (ai-finops Python CLI): field-kit recorded verify checks digests, compile extracts sub-step SSE prompt and completion tokens and monotonic GPU seconds into finops.ledger.v1, enforces 8-bucket N=300 conservation, and tests Python-to-TypeScript golden vector parity. Lane 3, Static Browser App at /support/ai-finops-dashboard/ served by nginx with zero daemon and /api/ returning 404: WebCrypto SHA-256 verification, prerendered Overview, Tokens and Latency, ROI Simulator, and Method sheets, ephemeral in-memory scenario sliders, and automatic degradation to the labelled standalone sample pack if Project 10 bundles are unreachable.</desc>
+<style>
+@font-face{font-family:"Big Shoulders";font-weight:500 900;src:url(../web/vendor/field-kit-design/fonts/big-shoulders-display-var.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:400;src:url(../web/vendor/field-kit-design/fonts/barlow-400.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:600;src:url(../web/vendor/field-kit-design/fonts/barlow-600.woff2) format("woff2")}
+@font-face{font-family:"Martian Mono";font-weight:300 600;src:url(../web/vendor/field-kit-design/fonts/martian-mono-var.woff2) format("woff2")}
+.bg{fill:#f3f3f0}
+.grid{stroke:rgba(21,26,24,.05);stroke-width:1}
+.lane{font:800 21px "Big Shoulders","Arial Narrow",sans-serif;fill:#151a18;letter-spacing:.02em}
+.lsub{font:400 10.5px "Martian Mono",ui-monospace,monospace;fill:#4a5550;letter-spacing:.02em}
+.box{fill:#fff;stroke:#151a18;stroke-width:2}
+.box2{fill:#f8f9f5;stroke:#151a18;stroke-width:1.5}
+.hold{fill:#fbe9a8;stroke:#151a18;stroke-width:2}
+.hold-strong{fill:#f2c12e;stroke:#151a18;stroke-width:2}
+.green{fill:#1e4a3a;stroke:#151a18;stroke-width:2}
+.ext{fill:#eef0e9;stroke:#151a18;stroke-width:1.8;stroke-dasharray:7 4}
+.bh{font:800 16.5px "Big Shoulders","Arial Narrow",sans-serif;fill:#151a18;letter-spacing:.02em}
+.bhw{font:800 16.5px "Big Shoulders","Arial Narrow",sans-serif;fill:#ffffff;letter-spacing:.02em}
+.t{font:400 12.8px "Barlow",system-ui,sans-serif;fill:#151a18}
+.tw{font:400 12.8px "Barlow",system-ui,sans-serif;fill:#e4ece7}
+.m{font:400 10.3px "Martian Mono",ui-monospace,monospace;fill:#2b322f}
+.mw{font:400 10.3px "Martian Mono",ui-monospace,monospace;fill:#cfe0d6}
+.ar{fill:none;stroke:#151a18;stroke-width:1.8;marker-end:url(#h)}
+.arg{fill:none;stroke:#1e4a3a;stroke-width:2.4;marker-end:url(#hg)}
+.ard{fill:none;stroke:#5f4700;stroke-width:1.8;stroke-dasharray:6 4;marker-end:url(#hh)}
+.n{fill:#fff;stroke:#151a18;stroke-width:2}
+.nt{font:600 12px "Martian Mono",ui-monospace,monospace;fill:#151a18}
+.cap{font:400 11px "Martian Mono",ui-monospace,monospace;fill:#4a5550}
+.tb{fill:#fff;stroke:#151a18;stroke-width:1.5}
+.tbk{font:500 8.5px "Martian Mono",ui-monospace,monospace;fill:#4a5550;letter-spacing:.1em}
+.tbv{font:600 12px "Barlow",system-ui,sans-serif;fill:#151a18}
+</style>
+<defs>
+<marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#151a18"/></marker>
+<marker id="hg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1e4a3a"/></marker>
+<marker id="hh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#5f4700"/></marker>
+<pattern id="gp" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" class="grid" fill="none"/></pattern>
+</defs>
+<rect class="bg" width="1200" height="790"/>
+<rect fill="url(#gp)" width="1200" height="790"/>
+
+<circle class="n" cx="38" cy="36" r="14"/><text class="nt" x="38" y="40" text-anchor="middle">1</text>
+<text class="lane" x="62" y="43">PINNED INPUTS · THREE PROVENANCE TIERS</text>
+<text class="lsub" x="24" y="66">measured (#10 SHA) · published_tariff (dated) · standalone fallback</text>
+
+<rect class="green" x="24" y="84" width="356" height="162"/>
+<text class="bhw" x="40" y="108">PROJECT 10 RECORDED BUNDLES (MEASURED)</text>
+<text class="mw" x="40" y="127">field.recorded-run.v1 · llm.chat.v1 · one 12 GB RTX 5070</text>
+<text class="tw" x="40" y="149">• Qwen3-8B (236da7c0…) · 1.83M tok · 472.2s · 120/300</text>
+<text class="tw" x="40" y="168">• Mistral-Nemo (4762b6ed…) · 1.41M tok · 1176.6s · 102/300</text>
+<text class="tw" x="40" y="187">• Qwen3-14B (27f38100…) · 1.61M tok · 785.4s · 226/300</text>
+<text class="mw" x="40" y="210">scores/ + traces/ + SSE bodies/ · comparison 326098f2…</text>
+<text class="mw" x="40" y="228">payload.energy = [] (preserved null, never fabricated)</text>
+
+<rect class="box" x="24" y="266" width="356" height="122"/>
+<text class="bh" x="40" y="290">PINNED PUBLIC TARIFFS (PUBLISHED_TARIFF)</text>
+<text class="m" x="40" y="309">tariffs/cloud-pricing.v1.json · dated 2026-12-21</text>
+<text class="t" x="40" y="330">6 hosted tiers: open 8B/12B/14B/70B + frontier API</text>
+<text class="t" x="40" y="349">exact provider slug, $/1M in &amp; out, public source URL</text>
+<text class="m" x="40" y="370">labelled: list-price token equivalent (not cloud accuracy)</text>
+
+<rect class="box2" x="24" y="408" width="356" height="84"/>
+<text class="bh" x="40" y="432">POLICY V1 + FIELD-KIT (LOCKFILE PINNED)</text>
+<text class="m" x="40" y="451">support-policy.v1 (26c4399f…) · $500.00 threshold</text>
+<text class="t" x="40" y="472">pinned version + digest in uv.lock &amp; package-lock.json</text>
+
+<rect class="hold" x="24" y="512" width="356" height="118"/>
+<text class="bh" x="40" y="536">STANDALONE SAMPLE PACK (D2 · FALLBACK)</text>
+<text class="m" x="40" y="555">samples/finops-sample-v1/ · field.example-run.v1</text>
+<text class="t" x="40" y="576">24 synthetic tickets · 9 categories · seed finops-sample-v1</text>
+<text class="t" x="40" y="595">recorded: false · ships in-repo so git clone runs alone</text>
+<text class="m" x="40" y="615">used when cloned standalone or #10 URLs unreachable</text>
+
+<circle class="n" cx="430" cy="36" r="14"/><text class="nt" x="430" y="40" text-anchor="middle">2</text>
+<text class="lane" x="454" y="43">BUILD &amp; CI · AI-FINOPS PYTHON CLI</text>
+<text class="lsub" x="416" y="66">offline &amp; GitHub Actions · no GPU · no network</text>
+
+<rect class="box" x="416" y="84" width="352" height="104"/>
+<text class="bh" x="432" y="108">1 · FIELD-KIT RECORDED VERIFY</text>
+<text class="t" x="432" y="129">validates envelope schemas &amp; full SHA-256 graph</text>
+<text class="t" x="432" y="148">rejects unlisted files, path traversal &amp; private fields</text>
+<text class="m" x="432" y="170">tamper &amp; negative controls fail closed (exit != 0)</text>
+
+<path class="arg" d="M380 140 H414"/>
+<path class="ar" d="M592 188 V212"/>
+
+<rect class="box" x="416" y="214" width="352" height="142"/>
+<text class="bh" x="432" y="238">2 · AI-FINOPS COMPILE (FINOPS.LEDGER.V1)</text>
+<text class="t" x="432" y="259">parses 3,006 SSE bodies → step-1 vs loop prompt tokens</text>
+<text class="t" x="432" y="278">asserts Σ(prompt+comp) == payload.tokens.engine.value</text>
+<text class="t" x="432" y="297">asserts Σ(step_ns) == timing.attempt.model_seconds</text>
+<text class="t" x="432" y="316">maps 300 tickets → 8 mutually-exclusive buckets (B1–B8)</text>
+<text class="m" x="432" y="338">emits projections/srh-run2.finops.v1.json + SHA-256</text>
+
+<path class="ar" d="M380 326 H414"/>
+<path class="ar" d="M380 450 H400 V290 H414"/>
+<path class="ar" d="M592 356 V380"/>
+
+<rect class="box" x="416" y="382" width="352" height="114"/>
+<text class="bh" x="432" y="406">3 · AI-FINOPS VERIFY + GOLDEN PARITY</text>
+<text class="t" x="432" y="427">recomputes cost_per_attempt, cost_per_resolved_ticket,</text>
+<text class="t" x="432" y="446">net_desk_cost &amp; Wh across 50 parameter vectors</text>
+<text class="m" x="432" y="468">asserts exact match: accounting.py == accounting.ts</text>
+<text class="m" x="432" y="484">checks provenance tags on every exported metric</text>
+
+<path class="ar" d="M592 496 V520"/>
+
+<rect class="box2" x="416" y="522" width="352" height="108"/>
+<text class="bh" x="432" y="546">4 · VITE PRERENDER + FULLSTACK CI</text>
+<text class="t" x="432" y="567">prerenders static HTML tables from verified ledger</text>
+<text class="t" x="432" y="586">clean-clone CI job builds with zero sibling checkouts</text>
+<text class="m" x="432" y="608">40-hex Action SHAs · contents: read · tag clearance check</text>
+
+<circle class="n" cx="818" cy="36" r="14"/><text class="nt" x="818" y="40" text-anchor="middle">3</text>
+<text class="lane" x="842" y="43">SERVE · NGINX STATIC (NO DAEMON)</text>
+<text class="lsub" x="804" y="66">/support/ai-finops-dashboard/ · 0 MB app RSS · /api/ returns 404</text>
+
+<rect class="green" x="804" y="84" width="372" height="112"/>
+<text class="bhw" x="820" y="108">NGINX IMMUTABLE STATIC HOSTING</text>
+<text class="mw" x="820" y="127">D1 · static routing · zero application daemon</text>
+<text class="tw" x="820" y="149">• GET /support/ai-finops-dashboard/* → static release</text>
+<text class="tw" x="820" y="168">• ANY /support/ai-finops-dashboard/api/* → HTTP 404</text>
+<text class="mw" x="820" y="186">no systemd unit · no Unix socket · no SQLite · no cookie</text>
+
+<path class="arg" d="M768 576 H786 V140 H802"/>
+<path class="ar" d="M990 196 V220"/>
+
+<rect class="box" x="804" y="222" width="372" height="206"/>
+<text class="bh" x="820" y="246">BROWSER VIEWER · TYPESCRIPT + PREACT</text>
+<text class="m" x="820" y="265">checks SHA-256 via crypto.subtle before hydrating JSON</text>
+<text class="t" x="820" y="288">1 · Overview: $/resolved ticket (local GPU vs cloud API)</text>
+<text class="t" x="820" y="309">2 · Tokens &amp; Latency: loop prefill &amp; GPU sec/resolved</text>
+<text class="t" x="820" y="330">3 · Simulator: volume, wage, TDP×$/kWh, &lt;$500 gate</text>
+<text class="t" x="820" y="351">4 · Method: formulas, 3-tier badges, ai-finops verify</text>
+<text class="m" x="820" y="376">parametric energy: active GPU s × TDP W × $/kWh</text>
+<text class="m" x="820" y="394">ephemeral sliders: RAM only, zero network/disk writes</text>
+<text class="m" x="820" y="412">labels on every screen: Demo · fictional client · Synthetic</text>
+
+<path class="ar" d="M896 428 V456"/>
+<path class="ard" d="M1084 428 V456"/>
+
+<rect class="ext" x="804" y="458" width="178" height="172"/>
+<text class="bh" x="818" y="482">#10 &amp; #7 LINKS</text>
+<text class="m" x="818" y="500">co-hosted /support/</text>
+<text class="t" x="818" y="522">reads #10 bundles by</text>
+<text class="t" x="818" y="540">versioned URL + SHA;</text>
+<text class="t" x="818" y="558">models #7 &lt;$500 gate</text>
+<text class="t" x="818" y="576">impact (-53.0% desk</text>
+<text class="t" x="818" y="594">cost on Qwen3-14B)</text>
+<text class="m" x="818" y="616">never opens sibling DB</text>
+
+<rect class="hold-strong" x="998" y="458" width="178" height="172"/>
+<text class="bh" x="1012" y="482">FALLBACK STATE</text>
+<text class="m" x="1012" y="500">D2 · standalone mode</text>
+<text class="t" x="1012" y="522">if #10 unreachable or</text>
+<text class="t" x="1012" y="540">standalone clone:</text>
+<text class="t" x="1012" y="558">loads sample pack,</text>
+<text class="t" x="1012" y="576">shows amber Sample</text>
+<text class="t" x="1012" y="594">Data plate — never</text>
+<text class="m" x="1012" y="616">blank or fake-recorded</text>
+
+<path class="ard" d="M380 572 H400 V648 H1087 V632"/>
+<text class="cap" x="416" y="643">samples/finops-sample-v1/ (field.example-run.v1) ships inside repo for standalone clones &amp; offline fallback</text>
+
+<line x1="24" y1="668" x2="1176" y2="668" stroke="#151a18" stroke-width="2"/>
+<rect class="green" x="24" y="688" width="16" height="16"/><text class="cap" x="48" y="700">measured (#10 SHA) / static nginx</text>
+<rect class="box" x="286" y="688" width="16" height="16"/><text class="cap" x="310" y="700">deterministic CLI / pinned tariff</text>
+<rect class="hold-strong" x="542" y="688" width="16" height="16"/><text class="cap" x="566" y="700">parametric slider / sample fallback</text>
+<text class="cap" x="24" y="736">Inputs recorded on one 12 GB RTX 5070 in Project 10. Project 9 runs zero GPU jobs and zero VPS daemons.</text>
+<text class="cap" x="24" y="756">Demo · fictional client (Cotter &amp; Key) · Synthetic data · every metric carries explicit provenance.</text>
+
+<rect class="tb" x="852" y="684" width="324" height="84"/>
+<line x1="852" y1="712" x2="1176" y2="712" stroke="#151a18" stroke-width="1.5"/>
+<line x1="852" y1="740" x2="1176" y2="740" stroke="#151a18" stroke-width="1.5"/>
+<line x1="1014" y1="712" x2="1014" y2="768" stroke="#151a18" stroke-width="1.5"/>
+<text class="tbk" x="862" y="696">PROJECT</text><text class="tbv" x="862" y="708">9 · ai-finops-dashboard</text>
+<text class="tbk" x="862" y="724">SHEET</text><text class="tbv" x="862" y="736">System architecture</text>
+<text class="tbk" x="1024" y="724">REV</text><text class="tbv" x="1024" y="736">1.0</text>
+<text class="tbk" x="862" y="752">CLIENT</text><text class="tbv" x="862" y="764">Cotter &amp; Key · demo</text>
+<text class="tbk" x="1024" y="752">SURFACE</text><text class="tbv" x="1024" y="764">Static + offline CLI</text>
+</svg>
