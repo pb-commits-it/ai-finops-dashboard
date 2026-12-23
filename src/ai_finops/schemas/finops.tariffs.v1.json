@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://field.drbee.me/schemas/finops.tariffs.v1.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "as_of",
+    "source_url",
+    "counterfactual_kind",
+    "hardware_reference",
+    "tariffs"
+  ],
+  "properties": {
+    "schema": {
+      "const": "finops.tariffs.v1"
+    },
+    "as_of": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "source_url": {
+      "type": "string",
+      "pattern": "^https://"
+    },
+    "counterfactual_kind": {
+      "const": "list_price_token_equivalent"
+    },
+    "hardware_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "tdp_watts", "provenance"],
+      "properties": {
+        "label": { "const": "one 12 GB RTX 5070" },
+        "tdp_watts": { "type": "integer", "minimum": 50, "maximum": 1000 },
+        "provenance": { "const": "published_tariff" }
+      }
+    },
+    "tariffs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "label",
+          "short_label",
+          "provider_slug",
+          "tier",
+          "prompt_per_1m_usd",
+          "completion_per_1m_usd",
+          "as_of",
+          "source_url",
+          "provenance",
+          "counterfactual_kind"
+        ],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "label": { "type": "string", "minLength": 1 },
+          "short_label": { "type": "string", "minLength": 1 },
+          "provider_slug": { "type": "string", "pattern": "^[a-z0-9._-]+/[a-z0-9._-]+$" },
+          "tier": { "type": "string", "minLength": 1 },
+          "prompt_per_1m_usd": { "type": "number", "exclusiveMinimum": 0 },
+          "completion_per_1m_usd": { "type": "number", "exclusiveMinimum": 0 },
+          "as_of": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+          "source_url": { "type": "string", "pattern": "^https://" },
+          "provenance": { "const": "published_tariff" },
+          "counterfactual_kind": { "const": "list_price_token_equivalent" }
+        }
+      }
+    }
+  }
+}

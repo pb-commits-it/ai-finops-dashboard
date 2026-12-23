@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://field.drbee.me/schemas/finops.ledger.v1.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "method",
+    "ledger_kind",
+    "recorded",
+    "synthetic",
+    "fictional_client",
+    "project",
+    "hardware",
+    "policy",
+    "provenance_contract",
+    "tariffs_sha256",
+    "defaults",
+    "models",
+    "featured_tickets"
+  ],
+  "properties": {
+    "schema": { "const": "finops.ledger.v1" },
+    "method": { "const": "finops.method.v1" },
+    "ledger_kind": { "enum": ["recorded_projection", "standalone_sample"] },
+    "recorded": { "type": "boolean" },
+    "synthetic": { "const": true },
+    "fictional_client": { "const": true },
+    "banner_label": { "type": "string", "minLength": 1 },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["number", "slug", "repo", "route", "client", "engagement"],
+      "properties": {
+        "number": { "const": 9 },
+        "slug": { "const": "ai-finops-dashboard" },
+        "repo": { "const": "pb-commits-it/ai-finops-dashboard" },
+        "route": { "const": "/support/ai-finops-dashboard/" },
+        "client": { "const": "Cotter & Key" },
+        "engagement": { "type": "string", "minLength": 1 }
+      }
+    },
+    "hardware": { "const": "one 12 GB RTX 5070" },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "sha256", "threshold_cents", "threshold_display"],
+      "properties": {
+        "id": { "const": "support-policy.v1" },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "threshold_cents": { "const": 50000 },
+        "threshold_display": { "const": "$500.00" }
+      }
+    },
+    "upstream_p10": { "type": ["object", "null"] },
+    "sample_pack": { "type": ["object", "null"] },
+    "provenance_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["classes", "energy_provenance", "cloud_api_counterfactual"],
+      "properties": {
+        "classes": {
+          "type": "array",
+          "items": { "enum": ["measured", "published_tariff", "scenario_parameter"] }
+        },
+        "energy_provenance": { "enum": ["scenario_parameter", "measured"] },
+        "cloud_api_counterfactual": { "const": "list_price_token_equivalent" }
+      }
+    },
+    "tariffs_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "defaults": { "type": "object" },
+    "models": { "type": "array", "minItems": 1 },
+    "featured_tickets": { "type": "array" }
+  }
+}

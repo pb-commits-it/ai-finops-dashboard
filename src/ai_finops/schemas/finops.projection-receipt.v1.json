@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://field.drbee.me/schemas/finops.projection-receipt.v1.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "ledger_path",
+    "ledger_sha256",
+    "ledger_bytes",
+    "tariffs_sha256",
+    "source_manifests",
+    "total_tickets_per_model",
+    "total_sse_bodies"
+  ],
+  "properties": {
+    "schema": { "const": "finops.projection-receipt.v1" },
+    "ledger_path": { "type": "string", "minLength": 1 },
+    "ledger_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "ledger_bytes": { "type": "integer", "minimum": 1 },
+    "tariffs_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "source_manifests": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["model_id", "manifest_sha256", "recorded"],
+        "properties": {
+          "model_id": { "type": "string", "minLength": 1 },
+          "manifest_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "recorded": { "type": "boolean" }
+        }
+      }
+    },
+    "total_tickets_per_model": { "type": "integer", "minimum": 1 },
+    "total_sse_bodies": { "type": "integer", "minimum": 1 }
+  }
+}
