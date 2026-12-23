@@ -1,18 +1,39 @@
 import { render } from 'preact';
+import { loadDashboardBundle } from './load-ledger.ts';
+import { MethodView } from './pages/MethodApp.tsx';
+import { OverviewView } from './pages/OverviewApp.tsx';
+import { SimulatorApp } from './pages/SimulatorApp.tsx';
+import { TokensLatencyApp } from './pages/TokensLatencyApp.tsx';
+import './styles/p09.css';
+import type { DashboardBundle, PageId } from './types.ts';
 
-function SkeletonShell(props: { page: string }) {
-  return (
-    <main id="main">
-      <h1>Project 9 · AI FinOps ({props.page})</h1>
-      <p>Demo · fictional client · Synthetic data</p>
-    </main>
-  );
-}
-
-if (typeof document !== 'undefined') {
-  const root = document.getElementById('app');
-  const page = document.body.dataset.page ?? 'overview';
-  if (root) {
-    render(<SkeletonShell page={page} />, root);
+function AppDispatcher(props: { page: PageId; bundle: DashboardBundle }) {
+  const { page, bundle } = props;
+  if (page === 'tokens-latency') {
+    return <TokensLatencyApp bundle={bundle} />;
   }
+  if (page === 'simulator') {
+    return <SimulatorApp bundle={bundle} />;
+  }
+  if (page === 'method') {
+    return <MethodView bundle={bundle} />;
+  }
+  return <OverviewView bundle={bundle} />;
 }
+
+async function bootstrap(): Promise<void> {
+  if (typeof document === 'undefined') return;
+  const root = document.getElementById('app');
+  if (!root) return;
+  const rawPage = document.body.dataset.page ?? 'overview';
+  const page: PageId =
+    rawPage === 'tokens-latency' ||
+    rawPage === 'simulator' ||
+    rawPage === 'method'
+      ? rawPage
+      : 'overview';
+  const bundle = await loadDashboardBundle();
+  render(<AppDispatcher page={page} bundle={bundle} />, root);
+}
+
+void bootstrap();

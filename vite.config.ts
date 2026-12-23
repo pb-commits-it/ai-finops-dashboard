@@ -15,6 +15,9 @@ function sha256IfExists(relPath: string): string {
   return createHash('sha256').update(readFileSync(abs)).digest('hex');
 }
 
+const pinnedViewLedgerSha256 = sha256IfExists(
+  'web/public/projections/srh-run2.view.v1.json',
+);
 const pinnedLedgerSha256 = sha256IfExists('projections/srh-run2.finops.v1.json');
 const pinnedTariffsSha256 = sha256IfExists('tariffs/cloud-pricing.v1.json');
 const pinnedSourcesSha256 = sha256IfExists('sources/p10-bundles.v1.json');
@@ -26,6 +29,7 @@ export default defineConfig({
   root: webDir,
   base: process.env.VITE_BASE ?? './',
   define: {
+    __PINNED_VIEW_LEDGER_SHA256__: JSON.stringify(pinnedViewLedgerSha256),
     __PINNED_LEDGER_SHA256__: JSON.stringify(pinnedLedgerSha256),
     __PINNED_TARIFFS_SHA256__: JSON.stringify(pinnedTariffsSha256),
     __PINNED_SOURCES_SHA256__: JSON.stringify(pinnedSourcesSha256),
