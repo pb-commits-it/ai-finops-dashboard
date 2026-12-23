@@ -1,0 +1,37 @@
+{
+  "schema": "finops.sources.v1",
+  "upstream_repo": "pb-commits-it/shadow-replay-harness",
+  "inspected_head_commit": "0da2c04c3a3b2ff8c5051ca6d9ad4db503847d2f",
+  "bundle_source_commit": "372cbd039630aaf164972fb033a30f9c3be813e9",
+  "comparison_sha256": "326098f2394771b532199442a085d50685d939209fee141e7048b3473f2c2c39",
+  "fixture_manifest_sha256": "431e22c6a5dafad463091641c473f273bd7d029a9e071c5006f3621288f12627",
+  "policy_sha256": "26c4399f7ccf2b47cc7e509ffcc37d9e20f37888f7af7b194c0b23a68373f195",
+  "walkthrough_manifest_sha256": "abdbb142a0a642b11e380a667a11d1d732bf5182f68159aadcb8095eae85dddd",
+  "public_base_url": "/support/shadow-replay-harness",
+  "subject_bundles": [
+    {
+      "model_id": "Qwen3-8B",
+      "manifest_sha256": "236da7c002d0cd3f03c1938a92e70f956d369e8fd185727b11806da40d405cbb",
+      "manifest_url": "/support/shadow-replay-harness/bundles/236da7c002d0cd3f03c1938a92e70f956d369e8fd185727b11806da40d405cbb/manifest.json",
+      "release_url": "/support/shadow-replay-harness/bundles/236da7c002d0cd3f03c1938a92e70f956d369e8fd185727b11806da40d405cbb/release.json",
+      "peak_vram_mib": 5932,
+      "peak_vram_bytes": 6220152832
+    },
+    {
+      "model_id": "Mistral-Nemo-Instruct-2407",
+      "manifest_sha256": "4762b6ed6dc9d7e88365cb8648f6521f9bd7763660e518adccb60b1a996e3d5d",
+      "manifest_url": "/support/shadow-replay-harness/bundles/4762b6ed6dc9d7e88365cb8648f6521f9bd7763660e518adccb60b1a996e3d5d/manifest.json",
+      "release_url": "/support/shadow-replay-harness/bundles/4762b6ed6dc9d7e88365cb8648f6521f9bd7763660e518adccb60b1a996e3d5d/release.json",
+      "peak_vram_mib": 8388,
+      "peak_vram_bytes": 8795455488
+    },
+    {
+      "model_id": "Qwen3-14B",
+      "manifest_sha256": "27f381008b36600216b47896da23775a8f3b2afd8ec53cc978714afe62fa494b",
+      "manifest_url": "/support/shadow-replay-harness/bundles/27f381008b36600216b47896da23775a8f3b2afd8ec53cc978714afe62fa494b/manifest.json",
+      "release_url": "/support/shadow-replay-harness/bundles/27f381008b36600216b47896da23775a8f3b2afd8ec53cc978714afe62fa494b/release.json",
+      "peak_vram_mib": 9808,
+      "peak_vram_bytes": 10284433408
+    }
+  ]
+}

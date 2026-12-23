@@ -32,12 +32,21 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["model_id", "manifest_sha256", "manifest_url", "release_url"],
+        "required": [
+          "model_id",
+          "manifest_sha256",
+          "manifest_url",
+          "release_url",
+          "peak_vram_mib",
+          "peak_vram_bytes"
+        ],
         "properties": {
           "model_id": { "type": "string", "minLength": 1 },
           "manifest_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
           "manifest_url": { "type": "string", "pattern": "^/support/shadow-replay-harness/" },
-          "release_url": { "type": "string", "pattern": "^/support/shadow-replay-harness/" }
+          "release_url": { "type": "string", "pattern": "^/support/shadow-replay-harness/" },
+          "peak_vram_mib": { "type": "integer", "minimum": 1 },
+          "peak_vram_bytes": { "type": "integer", "minimum": 1 }
         }
       }
     }

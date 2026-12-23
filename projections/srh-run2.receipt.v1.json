@@ -1,0 +1,26 @@
+{
+  "schema": "finops.projection-receipt.v1",
+  "ledger_path": "projections/srh-run2.finops.v1.json",
+  "ledger_sha256": "c722bb14259128be17cf98d5436ed9aef01f3c96780f0bc13dfac8439d63d353",
+  "ledger_bytes": 978685,
+  "tariffs_sha256": "918d3dd13947ce1d4b048300fef4d12c3a9b5ff2ad5222b04677c6b4d6cca689",
+  "source_manifests": [
+    {
+      "model_id": "Qwen3-8B",
+      "manifest_sha256": "236da7c002d0cd3f03c1938a92e70f956d369e8fd185727b11806da40d405cbb",
+      "recorded": true
+    },
+    {
+      "model_id": "Mistral-Nemo-Instruct-2407",
+      "manifest_sha256": "4762b6ed6dc9d7e88365cb8648f6521f9bd7763660e518adccb60b1a996e3d5d",
+      "recorded": true
+    },
+    {
+      "model_id": "Qwen3-14B",
+      "manifest_sha256": "27f381008b36600216b47896da23775a8f3b2afd8ec53cc978714afe62fa494b",
+      "recorded": true
+    }
+  ],
+  "total_tickets_per_model": 300,
+  "total_sse_bodies": 3006
+}
