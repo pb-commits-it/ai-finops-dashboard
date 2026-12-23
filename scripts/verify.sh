@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
-export PATH="$PATH:/Library/Frameworks/Python.framework/Versions/3.13/bin:/opt/homebrew/bin:/usr/local/bin"
 cd "$(dirname -- "$0")/.."
+export UV_PYTHON_INSTALL_DIR="$(pwd)/.toolchain/python"
 uv lock --check
 uv run --locked ruff check .
 uv run --locked ruff format --check .
@@ -12,7 +12,7 @@ uv run --locked ai-finops controls --check >/dev/null
 uv run --locked ai-finops sample --check >/dev/null
 uv run --locked ai-finops verify --strict >/dev/null
 if [ ! -d node_modules ]; then
-  npm ci --ignore-scripts --no-audit --no-fund
+  npm ci --include=dev --ignore-scripts --no-audit --no-fund
 fi
 npm run check
 rm -rf dist web/public .build
