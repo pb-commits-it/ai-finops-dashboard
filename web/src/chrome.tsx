@@ -141,7 +141,7 @@ export function PageShell(props: {
           aria-label="Standalone sample-log fallback notice"
         >
           <div>
-            <p class="eyebrow">ADR 010 §1 &amp; §4 · Standalone fallback active</p>
+            <p class="eyebrow">ADR 002 (D2) · Standalone fallback active</p>
             <p class="fb-line">
               Sample data · standalone fallback (field.example-run.v1 · 24
               synthetic tickets · not a recorded model run)
@@ -178,7 +178,7 @@ export function PageShell(props: {
             10’s verified <code>field.recorded-run.v1</code> bundles (
             <code>236da7c0…</code>, <code>4762b6ed…</code>,{' '}
             <code>27f38100…</code>); standalone clones also carry{' '}
-            <code>samples/finops-sample-v1/</code> (ADR 010 §4). Hardware joule
+            <code>samples/finops-sample-v1/</code> (ADR 002 · D2). Hardware joule
             counters were not sampled in the bundle (
             <code>payload.energy = []</code>); energy figures are parametric
             from recorded active GPU seconds × TDP watts.

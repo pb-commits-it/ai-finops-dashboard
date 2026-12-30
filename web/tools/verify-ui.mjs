@@ -1,6 +1,14 @@
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import lighthouse from 'lighthouse';
 import desktopConfig from 'lighthouse/core/config/desktop-config.js';
@@ -64,6 +72,47 @@ function expectedFactValue(factKey) {
   return map[factKey] ?? null;
 }
 
+function shortTempBase() {
+  return tmpdir().length <= 60 ? tmpdir() : existsSync('/tmp') ? '/tmp' : tmpdir();
+}
+
+function makeShortProfileDir(prefix) {
+  return mkdtempSync(join(shortTempBase(), prefix));
+}
+
+function chromeLaunchEnv() {
+  const base = shortTempBase();
+  return base === tmpdir() ? process.env : { ...process.env, TMPDIR: base };
+}
+
+async function runIsolatedLighthouse(url, config) {
+  const lhCategories = ['performance', 'accessibility', 'best-practices'];
+  const profileDir = makeShortProfileDir('p09-lh-');
+  const lhBrowser = await puppeteer.launch({
+    executablePath: findChromeExecutable(),
+    headless: true,
+    userDataDir: profileDir,
+    env: chromeLaunchEnv(),
+    args: ['--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage', '--hide-scrollbars'],
+  });
+  try {
+    const port = Number(new URL(lhBrowser.wsEndpoint()).port);
+    return await lighthouse(
+      url,
+      {
+        port,
+        output: 'json',
+        logLevel: 'error',
+        onlyCategories: lhCategories,
+      },
+      config,
+    );
+  } finally {
+    await lhBrowser.close();
+    rmSync(profileDir, { recursive: true, force: true });
+  }
+}
+
 async function run() {
   if (!existsSync(resolve(distDir, 'overview.html'))) {
     throw new Error('dist/overview.html missing; run `npm run build` first.');
@@ -74,9 +123,12 @@ async function run() {
 
   const { server, baseUrl, setUpstreamMode, setLedgerMode } =
     await startUiTestServer(distDir);
-  const browser = await puppeteer.launch({
+  const e2eProfileDir = makeShortProfileDir('p09-ui-');
+  let browser = await puppeteer.launch({
     executablePath: findChromeExecutable(),
     headless: true,
+    userDataDir: e2eProfileDir,
+    env: chromeLaunchEnv(),
     args: ['--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage', '--hide-scrollbars'],
   });
 
@@ -128,12 +180,22 @@ async function run() {
         const page = await browser.newPage();
         const logs = [];
         const mutations = [];
+        const externalRequests = [];
         page.on('console', (m) => {
           if (m.type() === 'error') logs.push(`console: ${m.text()}`);
         });
         page.on('pageerror', (e) => logs.push(`pageerror: ${e.message}`));
         page.on('request', (req) => {
-          if (req.method() !== 'GET') mutations.push(`${req.method()} ${req.url()}`);
+          const reqUrl = req.url();
+          if (req.method() !== 'GET') mutations.push(`${req.method()} ${reqUrl}`);
+          if (
+            !reqUrl.startsWith('http://127.0.0.1:') &&
+            !reqUrl.startsWith('data:') &&
+            !reqUrl.startsWith('blob:') &&
+            !reqUrl.startsWith('about:')
+          ) {
+            externalRequests.push(reqUrl);
+          }
         });
         page.on('response', (res) => {
           if (res.status() >= 400 && !res.url().endsWith('/favicon.ico')) {
@@ -285,6 +347,7 @@ async function run() {
           fontsBad: metrics.fontsBad,
           logs,
           mutations,
+          externalRequests,
           storageKeys: metrics.storageKeys,
           cookies: metrics.cookies,
           plates: metrics.plates,
@@ -299,6 +362,7 @@ async function run() {
           metrics.fontsBad.length > 0 ||
           logs.length > 0 ||
           mutations.length > 0 ||
+          externalRequests.length > 0 ||
           metrics.storageKeys > 0 ||
           metrics.cookies > 0 ||
           !metrics.demoVisible ||
@@ -387,25 +451,14 @@ async function run() {
       summary.failures.push(`Co-hosted #10 fallback E2E failed: ${JSON.stringify(summary.cohostedFallbackE2E)}`);
     }
 
-    // 4. Sequential Mobile & Desktop Lighthouse reusing the single Chrome instance
-    const wsPort = Number(new URL(browser.wsEndpoint()).port);
-    const lhCategories = ['performance', 'accessibility', 'best-practices'];
-    const lhMob = await lighthouse(`${baseUrl}/overview.html`, {
-      port: wsPort,
-      output: 'json',
-      logLevel: 'error',
-      onlyCategories: lhCategories,
-    });
-    const lhDesk = await lighthouse(
-      `${baseUrl}/overview.html`,
-      {
-        port: wsPort,
-        output: 'json',
-        logLevel: 'error',
-        onlyCategories: lhCategories,
-      },
-      desktopConfig,
-    );
+    // Close the E2E/axe browser before Lighthouse so peak Chrome processes stays at 1
+    // and Lighthouse runs with clean profiles and zero residual DevTools emulation state.
+    await browser.close();
+    browser = null;
+
+    // 4. Sequential isolated Mobile & Desktop Lighthouse runs (fresh Chrome & profile per pass)
+    const lhMob = await runIsolatedLighthouse(`${baseUrl}/overview.html`, undefined);
+    const lhDesk = await runIsolatedLighthouse(`${baseUrl}/overview.html`, desktopConfig);
 
     const extractLh = (res) => ({
       performance: res?.lhr?.categories?.performance?.score ?? 0,
@@ -427,7 +480,10 @@ async function run() {
       }
     }
   } finally {
-    await browser.close();
+    if (browser) {
+      await browser.close();
+    }
+    rmSync(e2eProfileDir, { recursive: true, force: true });
     server.close();
   }
 

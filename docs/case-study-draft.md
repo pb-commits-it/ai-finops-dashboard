@@ -31,11 +31,11 @@ Human-only 300-ticket baseline (`8.0 min` handle at `$36.00/h`): **`$1,440.00`**
 |---|---|---:|---:|---:|---:|---:|
 | `Qwen3-8B` | `236da7c002d0cd3f03c1938a92e70f956d369e8fd185727b11806da40d405cbb` | `1,826,034` (`15,217`) | `472.229 s` (`3.94 s`) | `32.79 Wh` (`$0.0203`) | `$5,917.52` (`$49.31`) | `$1,073.72` (`$8.95` · `-25.4%`) |
 | `Mistral-Nemo-Instruct-2407` | `4762b6ed6dc9d7e88365cb8648f6521f9bd7763660e518adccb60b1a996e3d5d` | `1,408,075` (`13,805`) | `1,176.588 s` (`11.54 s`) | `81.71 Wh` (`$0.0507`) | `$2,890.85` (`$28.34`) | `$1,126.25` (`$11.04` · `-21.8%`) |
-| **`Qwen3-14B`** | `27f381008b36600216b47896da23775a8f3b2afd8ec53cc978714afe62fa494b` | **`1,613,124` (`7,138`)** | **`785.401 s` (`3.48 s`)** | **`54.54 Wh` (`$0.0338`)** | **`$2,769.63` (`$12.26`)** | **`$676.23` (`$2.99` · `-53.0%`)** |
+| **`Qwen3-14B`** | `27f381008b36600216b47896da23775a8f3b2afd8ec53cc978714afe62fa494b` | **`1,613,124` (`7,138`)** | **`785.400 s` (`3.48 s`)** | **`54.54 Wh` (`$0.0338`)** | **`$2,769.63` (`$12.26`)** | **`$676.23` (`$2.99` · `-53.0%`)** |
 
 ### Scenario
 
-- **Scenario at 100 synthetic tickets/day: $175,200/yr human-only vs $82,275/yr modelled** (`36,500` synthetic tickets/yr extrapolated from the `300` held-out tickets under visitor-adjustable wage, review, and handle-time inputs), requiring **`4.36 min/day` (`0.30%` of 24 h)** of active GPU time on **one 12 GB RTX 5070** (`$4.12/yr` parametric local electricity + amortization vs `$24.21/yr` hosted `qwen/qwen3-14b` list-price token equivalent).
+- **Scenario at 100 synthetic tickets/day: $175,200/yr human-only vs $82,275/yr modelled** (`36,500` synthetic tickets/yr extrapolated from the `300` held-out tickets under visitor-adjustable wage, review, and handle-time inputs), requiring **`4.36 min/day` (`0.30%` of 24 h)** of active GPU time on **one 12 GB RTX 5070** (`$4.11/yr` parametric local electricity + amortization vs `$24.22/yr` hosted `qwen/qwen3-14b` list-price token equivalent).
 
 ## 5. Check every number yourself
 

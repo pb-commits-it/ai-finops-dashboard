@@ -492,7 +492,7 @@ export function MethodView(props: { bundle: DashboardBundle }) {
                 {'\n'}
                 <span class="ok-t">OK</span> timing conservation
                 Σ(delivered_ns - received_ns) == model_seconds (472.229s,
-                1176.588s, 785.401s)
+                1176.588s, 785.400s)
                 {'\n'}
                 <span class="ok-t">OK</span> bucket partition B1..B8 mutually
                 exclusive, N=300 conserved per model
@@ -510,7 +510,7 @@ export function MethodView(props: { bundle: DashboardBundle }) {
                 <span class="p">$</span> uv run --locked ai-finops controls
                 --check
                 {'\n'}
-                <span class="ok-t">OK</span> 3 positive reference desks + 5
+                <span class="ok-t">OK</span> 3 positive reference desks + 6
                 negative tamper controls rejected as expected
               </pre>
             </div>

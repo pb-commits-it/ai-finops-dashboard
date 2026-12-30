@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
+from jsonschema import Draft202012Validator
 
 from ai_finops.accounting import (
     DEFAULT_SCENARIO_PARAMS,
@@ -16,7 +17,7 @@ from ai_finops.accounting import (
     validate_energy_provenance,
     verify_desk_accounting_integrity,
 )
-from ai_finops.canonical import AccountingError
+from ai_finops.canonical import SCHEMA_DIR, AccountingError, parse_strict_json
 from ai_finops.cli import main
 from ai_finops.controls import run_accounting_controls
 from ai_finops.intervals import cluster_bootstrap_rate_ci, wilson_ci_95
@@ -32,7 +33,7 @@ def _qwen14b_fixture() -> dict[str, object]:
         "prompt_tokens": 1_567_619,
         "completion_tokens": 45_505,
         "total_engine_tokens": 1_613_124,
-        "model_seconds": 785.401,
+        "model_seconds": 785.4,
         "resolved_correctly": 226,
         "would_post_unattended": 36,
         "missed_count": 2,
@@ -128,3 +129,13 @@ def test_intervals_and_golden_vector_generation() -> None:
     tariffs_doc, _ = load_and_verify_tariffs(ROOT / "tariffs/cloud-pricing.v1.json")
     vectors = generate_golden_vectors([_qwen14b_fixture()], tariffs_doc["tariffs"], count=50)
     assert len(vectors) == 50
+
+
+def test_all_json_schemas_validate_offline() -> None:
+    schema_paths = sorted(SCHEMA_DIR.glob("*.json"))
+    assert len(schema_paths) == 4
+    for schema_path in schema_paths:
+        schema_doc = parse_strict_json(schema_path.read_bytes())
+        Draft202012Validator.check_schema(schema_doc)
+        assert isinstance(schema_doc.get("$id"), str)
+        assert schema_doc["$id"].startswith("https://field.drbee.me/schemas/")

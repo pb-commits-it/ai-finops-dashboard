@@ -1,6 +1,6 @@
 import { createServer } from 'node:http';
-import { existsSync, readFileSync, statSync } from 'node:fs';
-import { extname, join, normalize } from 'node:path';
+import { existsSync, readFileSync, realpathSync, statSync } from 'node:fs';
+import { extname, isAbsolute, relative, resolve } from 'node:path';
 import { gzipSync } from 'node:zlib';
 
 const MIME_TYPES = {
@@ -18,6 +18,7 @@ const COMPRESSIBLE = new Set(['.html', '.js', '.css', '.json', '.svg', '.sse']);
 const SUPPORT_PREFIX = '/support/ai-finops-dashboard';
 
 export function startUiTestServer(distDir) {
+  const realDist = realpathSync(resolve(distDir));
   let upstreamMode = '503'; // '503' | 'tampered'
   let ledgerMode = 'ok'; // 'ok' | '404'
 
@@ -25,9 +26,16 @@ export function startUiTestServer(distDir) {
     const server = createServer((req, res) => {
       try {
         const parsed = new URL(req.url ?? '/', 'http://127.0.0.1');
-        let rel = decodeURIComponent(parsed.pathname);
+        let rel;
+        try {
+          rel = decodeURIComponent(parsed.pathname);
+        } catch {
+          res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+          res.end('Bad Request');
+          return;
+        }
 
-        // ADR 006: /api/ strictly returns 404
+        // ADR 001 (D1): /api/ strictly returns 404
         if (
           rel === '/api' ||
           rel.startsWith('/api/') ||
@@ -67,15 +75,30 @@ export function startUiTestServer(distDir) {
           return;
         }
 
-        const safeRel = normalize(rel).replace(/^(\.\.(\/|\\|$))+/, '');
-        const filePath = join(distDir, safeRel);
-        if (
-          !filePath.startsWith(distDir) ||
-          !existsSync(filePath) ||
-          statSync(filePath).isDirectory()
-        ) {
+        if (rel.includes('\0') || rel.includes('\\')) {
+          res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+          res.end('Forbidden');
+          return;
+        }
+
+        const stripped = rel.replace(/^\/+/, '');
+        const candidate = resolve(realDist, stripped);
+        const relCandidate = relative(realDist, candidate);
+        if (relCandidate.startsWith('..') || isAbsolute(relCandidate)) {
+          res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+          res.end('Forbidden');
+          return;
+        }
+        if (!existsSync(candidate) || statSync(candidate).isDirectory()) {
           res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
           res.end('Not found');
+          return;
+        }
+        const filePath = realpathSync(candidate);
+        const relToDist = relative(realDist, filePath);
+        if (relToDist.startsWith('..') || isAbsolute(relToDist)) {
+          res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+          res.end('Forbidden');
           return;
         }
 

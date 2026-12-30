@@ -7,13 +7,13 @@ import type { DashboardBundle, FinopsLedgerDoc, SourcesDoc, TariffsDoc } from '.
 
 const rootDir = fileURLToPath(new URL('../..', import.meta.url));
 
-function walkTsFiles(dir: string): string[] {
+function walkWebSrcFiles(dir: string, exts: string[]): string[] {
   const out: string[] = [];
   for (const name of readdirSync(dir)) {
     const p = join(dir, name);
     if (statSync(p).isDirectory()) {
-      out.push(...walkTsFiles(p));
-    } else if (p.endsWith('.ts') || p.endsWith('.tsx')) {
+      out.push(...walkWebSrcFiles(p, exts));
+    } else if (exts.some((ext) => p.endsWith(ext))) {
       out.push(p);
     }
   }
@@ -22,11 +22,53 @@ function walkTsFiles(dir: string): string[] {
 
 describe('DOM safety (0 innerHTML) and prerendered screens', () => {
   it('contains zero innerHTML, outerHTML, insertAdjacentHTML, or dangerouslySetInnerHTML in web/src', () => {
-    const files = walkTsFiles(resolve(rootDir, 'web/src'));
+    const files = walkWebSrcFiles(resolve(rootDir, 'web/src'), ['.ts', '.tsx']);
     expect(files.length).toBeGreaterThanOrEqual(8);
     for (const file of files) {
       const src = readFileSync(file, 'utf8');
       expect(src).not.toMatch(/innerHTML|outerHTML|insertAdjacentHTML|dangerouslySetInnerHTML/);
+    }
+  });
+
+  it('contains zero nonexistent ADR 010 / adr010 citations in web/src and prerendered HTML', () => {
+    const files = walkWebSrcFiles(resolve(rootDir, 'web/src'), ['.ts', '.tsx', '.css']);
+    expect(files.length).toBeGreaterThanOrEqual(9);
+    for (const file of files) {
+      const src = readFileSync(file, 'utf8');
+      expect(src, `${file} contains nonexistent ADR 010 / adr010`).not.toMatch(
+        /ADR\s*010|adr010/i,
+      );
+    }
+
+    const recordedLedger = JSON.parse(
+      readFileSync(resolve(rootDir, 'projections/srh-run2.finops.v1.json'), 'utf8'),
+    ) as FinopsLedgerDoc;
+    const sampleLedger = JSON.parse(
+      readFileSync(resolve(rootDir, 'samples/finops-sample-v1/finops.ledger.v1.json'), 'utf8'),
+    ) as FinopsLedgerDoc;
+    const tariffsDoc = JSON.parse(
+      readFileSync(resolve(rootDir, 'tariffs/cloud-pricing.v1.json'), 'utf8'),
+    ) as TariffsDoc;
+    const sourcesDoc = JSON.parse(
+      readFileSync(resolve(rootDir, 'sources/p10-bundles.v1.json'), 'utf8'),
+    ) as SourcesDoc;
+
+    for (const initialMode of ['recorded', 'sample'] as const) {
+      const screens = renderAllScreens({
+        recordedLedger,
+        sampleLedger,
+        tariffsDoc,
+        sourcesDoc,
+        initialMode,
+        fallbackReason: initialMode === 'sample' ? 'offline' : null,
+        upstreamReachable: false,
+        browserVerified: true,
+      });
+      for (const [name, html] of Object.entries(screens)) {
+        expect(html, `${name} (${initialMode}) contains ADR 010 / adr010`).not.toMatch(
+          /ADR\s*010|adr010/i,
+        );
+      }
     }
   });
 

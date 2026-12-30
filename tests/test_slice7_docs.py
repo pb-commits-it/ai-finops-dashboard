@@ -5,7 +5,10 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
+from ai_finops.accounting import DEFAULT_SCENARIO_PARAMS, compute_annual_projection
 from ai_finops.canonical import parse_strict_json
+from ai_finops.controls import run_accounting_controls
+from ai_finops.tariffs import load_and_verify_tariffs
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -137,3 +140,60 @@ def test_no_hosted_ci_copy_in_public_docs_and_method_ui() -> None:
             assert phrase not in text, (
                 f"{path.relative_to(ROOT)} contains hosted-CI phrase {phrase!r}"
             )
+
+
+def test_f5_numbers_and_adr004_controls_match_ledger_and_controls_module() -> None:
+    ledger = parse_strict_json((ROOT / "projections/srh-run2.finops.v1.json").read_bytes())
+    _q8, _nemo, q14 = ledger["models"]
+    expected_q14_sec = f"{q14['model_seconds']:.3f}"
+    assert expected_q14_sec == "785.400"
+
+    # F5a: Qwen3-14B GPU seconds standardized to 785.400 across docs and MethodApp.
+    for rel in (
+        "README.md",
+        "docs/architecture.md",
+        "docs/case-study-draft.md",
+        "web/src/pages/MethodApp.tsx",
+    ):
+        text = (ROOT / rel).read_text(encoding="utf-8")
+        assert expected_q14_sec in text, f"{rel} missing canonical {expected_q14_sec}"
+        assert "785.401" not in text, f"{rel} still contains drifted 785.401"
+
+    # F5b: Annual local GPU vs cloud API figures in case-study-draft.md match accounting.py.
+    tariffs_doc, _ = load_and_verify_tariffs(ROOT / "tariffs/cloud-pricing.v1.json")
+    tariffs_by_id = {t["id"]: t for t in tariffs_doc["tariffs"]}
+    ann = compute_annual_projection(
+        q14,
+        {**DEFAULT_SCENARIO_PARAMS, "gate_under_500": True},
+        tariffs_by_id["open-qwen14b"],
+    )
+    case_study = (ROOT / "docs/case-study-draft.md").read_text(encoding="utf-8")
+    expected_gpu = f"${ann['annual_gpu_inference_usd']:.2f}/yr"
+    expected_api = f"${ann['annual_cloud_api_usd']:.2f}/yr"
+    assert expected_gpu == "$4.11/yr" and expected_api == "$24.22/yr"
+    assert expected_gpu in case_study
+    assert expected_api in case_study
+    assert "$4.12/yr" not in case_study
+    assert "$24.21/yr" not in case_study
+
+    # F5c: ADR 004 controls --check clause names exact six controls.py negative controls;
+    # MethodApp terminal output reports the exact negative control count.
+    receipt = run_accounting_controls(ROOT / "tariffs/cloud-pricing.v1.json")
+    control_ids = [c["id"] for c in receipt["negative_controls"]]
+    assert len(control_ids) == 6
+
+    adr004 = (ROOT / "docs/adr/004-eight-bucket-partition-and-controls.md").read_text(
+        encoding="utf-8"
+    )
+    controls_lines = [line for line in adr004.splitlines() if "controls --check" in line]
+    assert len(controls_lines) == 1
+    assert "bucket non-conservation" not in controls_lines[0]
+    for cid in control_ids:
+        assert cid in adr004, f"ADR 004 missing negative control {cid!r}"
+    assert "validate_bucket_partition()" in adr004
+
+    method_text = " ".join(
+        (ROOT / "web/src/pages/MethodApp.tsx").read_text(encoding="utf-8").split()
+    )
+    assert f"{len(control_ids)} negative tamper controls" in method_text
+    assert "5 negative tamper controls" not in method_text

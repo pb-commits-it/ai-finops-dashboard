@@ -87,8 +87,8 @@
 .sim-card.sc-win { background: var(--ck-green); color: #fff; }
 .sim-card.sc-win .eyebrow, .sim-card.sc-win .note { color: #d6e5dc; }
 .sim-big { font: 900 42px/.95 var(--font-a-display); }
-.adr010-box { background: var(--ck-hold-2); border: 2px solid var(--ck-ink); padding: 18px 20px; display: grid; gap: 10px; }
-.adr010-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.fallback-box { background: var(--ck-hold-2); border: 2px solid var(--ck-ink); padding: 18px 20px; display: grid; gap: 10px; }
+.fallback-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
 
 .desk { padding: 36px 24px 60px; background-color: #dfe3dc; background-image: repeating-linear-gradient(90deg, rgba(21,26,24,.035) 0 1px, transparent 1px 6px); }
 .sheet { max-width: 1260px; margin: 0 auto; padding: 40px 48px 48px; background: #fff; border: 2px solid var(--ck-ink); box-shadow: 8px 8px 0 rgba(21,26,24,.85); }

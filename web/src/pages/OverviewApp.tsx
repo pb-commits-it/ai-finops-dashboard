@@ -216,7 +216,7 @@ export function OverviewView(props: { bundle: DashboardBundle }) {
         <div class="rep-block">
           <dl class="tblock" aria-label="FinOps baseline contract">
             <div class="tb-wide">
-              <dt>Default inputs (ADR 010 §4)</dt>
+              <dt>Default inputs (ADR 002 · D2)</dt>
               <dd>
                 Project 10 verified bundles · <code>236da7c0…</code> ·{' '}
                 <code>4762b6ed…</code> · <code>27f38100…</code>

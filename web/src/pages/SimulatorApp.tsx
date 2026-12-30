@@ -105,11 +105,11 @@ export function SimulatorView(props: {
       <section
         class={isRec ? 'fallback-banner' : 'fallback-banner is-sample'}
         id="fb-banner"
-        aria-label="Input log source and ADR 010 fallback switch"
+        aria-label="Input log source and ADR 002 standalone fallback switch"
       >
         <div>
           <p class="eyebrow">
-            ADR 010 §1 &amp; §4 · Data source &amp; standalone fallback preview
+            ADR 002 (D2) · Data source &amp; standalone fallback preview
           </p>
           <p id="fb-status" class="fb-line">
             {isRec ? (
@@ -547,10 +547,10 @@ export function SimulatorView(props: {
             </ul>
           </div>
 
-          <aside class="adr010-box" aria-labelledby="adr010-h">
-            <div class="adr010-head">
-              <h2 id="adr010-h" class="h-3">
-                ADR 010 §4 standalone sample-log fallback state
+          <aside class="fallback-box" aria-labelledby="fallback-spec-h">
+            <div class="fallback-head">
+              <h2 id="fallback-spec-h" class="h-3">
+                ADR 002 (D2) standalone sample-log fallback state
               </h2>
               <span class="pbadge pbadge-sample">
                 field.example-run.v1 · recorded: false

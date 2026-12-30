@@ -28,7 +28,7 @@ Adding a Python server daemon for stateless arithmetic over 300 immutable ticket
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | `Qwen3-8B` | `236da7c002d0cd3f03c1938a92e70f956d369e8fd185727b11806da40d405cbb` | `2026-12-19T16:40:30Z` | `1,087` | `1,777,971` | `48,063` | `1,826,034` | `472.229` | `5,932 MiB` | `120` (`40.0%`) | `71` | `103` (`81`) | `42` |
 | `Mistral-Nemo-Instruct-2407` | `4762b6ed6dc9d7e88365cb8648f6521f9bd7763660e518adccb60b1a996e3d5d` | `2026-12-19T17:00:26Z` | `955` | `1,327,088` | `80,987` | `1,408,075` | `1,176.588` | `8,388 MiB` | `102` (`34.0%`) | `32` | `43` (`30`) | `148` |
-| `Qwen3-14B` | `27f381008b36600216b47896da23775a8f3b2afd8ec53cc978714afe62fa494b` | `2026-12-19T17:14:09Z` | `964` | `1,567,619` | `45,505` | `1,613,124` | `785.401` | `9,808 MiB` | `226` (`75.3%`) | `86` | `36` (`36`) | `2` |
+| `Qwen3-14B` | `27f381008b36600216b47896da23775a8f3b2afd8ec53cc978714afe62fa494b` | `2026-12-19T17:14:09Z` | `964` | `1,567,619` | `45,505` | `1,613,124` | `785.400` | `9,808 MiB` | `226` (`75.3%`) | `86` | `36` (`36`) | `2` |
 
 All three runs used `llama-server` (`llama.cpp/0.4.1-dev-26394b4`), `Q4_K_M` GGUF quantization, `context_limit = 8192`, `output_limit = 1024`, `temperature = 0`, `reasoning = disabled`, on **one 12 GB RTX 5070**, over fixture manifest `431e22c6a5dafad463091641c473f273bd7d029a9e071c5006f3621288f12627` (`support-replay-v1`) and policy `support-policy.v1` (`26c4399f7ccf2b47cc7e509ffcc37d9e20f37888f7af7b194c0b23a68373f195`).
 
