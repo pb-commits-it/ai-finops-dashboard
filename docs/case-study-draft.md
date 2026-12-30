@@ -20,7 +20,7 @@ Evaluating models by `$/1M tokens` or raw engine throughput gave the wrong answe
 ## 3. What was built
 
 1. **Sub-step SSE compiler & conservation verifier (`ai-finops compile | verify`):** Parses all `3,006` streamed SSE response bodies across `900` traces, separating step-1 prefill from step 2+ tool-loop context re-prefills (`71.5%–77.7%` of prompt tokens) and enforcing exact equality against `payload.tokens.engine.value` and `payload.timing.attempt.model_seconds.value`.
-2. **Eight-bucket operational partition & negative controls (`ai-finops controls --check`):** Maps every ticket into one of eight mutually-exclusive buckets (`B1`..`B8`, `N = 300` conserved), and six CI negative controls prove that dropped retry tokens, consistent sub-step token drops against pinned source anchors, uncounted human-escalation minutes, silent cent truncation, fabricated measured energy, and tampered tariffs fail closed.
+2. **Eight-bucket operational partition & negative controls (`ai-finops controls --check`):** Maps every ticket into one of eight mutually-exclusive buckets (`B1`..`B8`, `N = 300` conserved), and six offline negative controls prove that dropped retry tokens, consistent sub-step token drops against pinned source anchors, uncounted human-escalation minutes, silent cent truncation, fabricated measured energy, and tampered tariffs fail closed.
 3. **Prerendered Preact viewer & parity-tested ROI simulator:** Four static screens (`overview.html`, `tokens-latency.html`, `simulator.html`, `method.html`) rendered strictly via Preact elements and text nodes (`0` `innerHTML`), with `web/src/accounting.ts` verified identical to `src/ai_finops/accounting.py` across `50` golden scenario vectors.
 
 ## 4. Results (`300` held-out tickets on one 12 GB RTX 5070)

@@ -7,10 +7,10 @@
 ## Decision
 
 1. Serve `ai-finops-dashboard` strictly as immutable static HTML, CSS, JavaScript, WOFF2 subset fonts, and SHA-256-addressed JSON projections directly from nginx.
-2. Perform all bundle validation, 3,006-step SSE parsing, conservation checks, negative accounting controls, and golden test-vector generation offline and in CI via the Python `ai-finops` CLI.
-3. Run interactive ROI and volume scenario calculations in the visitor's browser via `web/src/accounting.ts`, proven identical to `src/ai_finops/accounting.py` across 50 shared golden test vectors in CI.
+2. Perform all bundle validation, 3,006-step SSE parsing, conservation checks, negative accounting controls, and golden test-vector generation offline via the Python `ai-finops` CLI.
+3. Run interactive ROI and volume scenario calculations in the visitor's browser via `web/src/accounting.ts`, proven identical to `src/ai_finops/accounting.py` across 50 shared golden test vectors offline.
 
 ## Consequences
 
 - Zero dedicated application RSS, zero systemd service/socket units, zero SQLite files, and zero session cookies on the host.
-- Offline CLI users and CI pipelines verify every cent, token, and confidence interval without a browser or network.
+- Offline CLI runs (`scripts/verify.sh`) verify every cent, token, and confidence interval without a browser or network.

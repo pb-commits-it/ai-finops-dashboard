@@ -2,7 +2,7 @@
 
 ## Context
 
-Live network fetches of cloud provider pricing inside a browser dashboard or CI build would break offline reproducibility and invite silent drift. Conversely, comparing local GPU inference cost against hosted APIs without clear counterfactual rules could imply that un-run cloud models achieved local resolution rates.
+Live network fetches of cloud provider pricing inside a browser dashboard or offline build would break reproducibility and invite silent drift. Conversely, comparing local GPU inference cost against hosted APIs without clear counterfactual rules could imply that un-run cloud models achieved local resolution rates.
 
 ## Decision
 

@@ -1,4 +1,4 @@
-"""Regression tests for setup Git identity isolation, uv range, FAIL diagnostics, and CI."""
+"""Regression tests for setup identity isolation, uv range, diagnostics, and offline security."""
 
 from __future__ import annotations
 
@@ -167,10 +167,23 @@ def test_setup_preserves_stranger_git_identity_accepts_uv_range_and_includes_dev
     assert (ROOT / "scripts/maintainer-setup.sh").is_file()
 
 
-def test_ci_workflow_has_security_audit_job() -> None:
-    ci_doc = json.loads((ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8"))
-    assert "security" in ci_doc["jobs"]
-    sec_runs = "\n".join(s.get("run", "") for s in ci_doc["jobs"]["security"]["steps"])
-    assert "gitleaks" in sec_runs
-    assert "pip-audit" in sec_runs
-    assert "npm audit --omit=dev --audit-level=high" in sec_runs
+def test_no_github_actions_and_offline_security_pins_intact() -> None:
+    workflows_dir = ROOT / ".github/workflows"
+    assert not workflows_dir.exists() or list(workflows_dir.iterdir()) == []
+    assert not (ROOT / "scripts/ci_history.py").exists()
+
+    for rel in (
+        "toolchain/gitleaks.json",
+        "scripts/install_gitleaks.py",
+        "toolchain/font-requirements.txt",
+        "scripts/verify.sh",
+    ):
+        assert (ROOT / rel).is_file(), f"Missing offline security/verification file: {rel}"
+
+    verify_sh = (ROOT / "scripts/verify.sh").read_text(encoding="utf-8")
+    assert "scripts/check_workflows.py" in verify_sh
+    assert "ai-finops controls --check" in verify_sh
+    assert "ai-finops sample --check" in verify_sh
+    assert "ai-finops verify --strict" in verify_sh
+    assert "GitHub Actions" not in verify_sh
+    assert ".github/workflows" not in verify_sh

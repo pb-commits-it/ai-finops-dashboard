@@ -11,4 +11,4 @@ In multi-step tool-calling support agents, step 2+ context re-prefills dominate 
 
 ## Consequences
 
-- Zero dropped retry or malformed-step tokens; any discrepancy between raw SSE usage chunks and bundle attempt totals fails compilation and CI immediately.
+- Zero dropped retry or malformed-step tokens; any discrepancy between raw SSE usage chunks and bundle attempt totals fails compilation and offline verification (`ai-finops verify --strict`) immediately.

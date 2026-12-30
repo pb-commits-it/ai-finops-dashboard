@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 790" width="1200" height="790" role="img" aria-labelledby="a09-t a09-d">
 <title id="a09-t">Project 9 ai-finops-dashboard: verified inputs, offline FinOps compiler, and static browser dashboard</title>
-<desc id="a09-d">Three lanes. Lane 1, Pinned Inputs: Project 10 recorded bundles on one 12 GB RTX 5070 (Qwen3-8B 236da7c0, Mistral-Nemo 4762b6ed, Qwen3-14B 27f38100, 300 synthetic tickets each, payload.energy empty), versioned public cloud API tariffs (2026-12-21), and standalone sample logs (field.example-run.v1, 24 synthetic tickets). Lane 2, Offline and CI Compiler (ai-finops Python CLI): field-kit recorded verify checks digests, compile extracts sub-step SSE prompt and completion tokens and monotonic GPU seconds into finops.ledger.v1, enforces 8-bucket N=300 conservation, and tests Python-to-TypeScript golden vector parity. Lane 3, Static Browser App at /support/ai-finops-dashboard/ served by nginx with zero daemon and /api/ returning 404: WebCrypto SHA-256 verification, prerendered Overview, Tokens and Latency, ROI Simulator, and Method sheets, ephemeral in-memory scenario sliders, and automatic degradation to the labelled standalone sample pack if Project 10 bundles are unreachable.</desc>
+<desc id="a09-d">Three lanes. Lane 1, Pinned Inputs: Project 10 recorded bundles on one 12 GB RTX 5070 (Qwen3-8B 236da7c0, Mistral-Nemo 4762b6ed, Qwen3-14B 27f38100, 300 synthetic tickets each, payload.energy empty), versioned public cloud API tariffs (2026-12-21), and standalone sample logs (field.example-run.v1, 24 synthetic tickets). Lane 2, Offline Compiler &amp; Verifier (ai-finops Python CLI): field-kit recorded verify checks digests, compile extracts sub-step SSE prompt and completion tokens and monotonic GPU seconds into finops.ledger.v1, enforces 8-bucket N=300 conservation, and tests Python-to-TypeScript golden vector parity. Lane 3, Static Browser App at /support/ai-finops-dashboard/ served by nginx with zero daemon and /api/ returning 404: WebCrypto SHA-256 verification, prerendered Overview, Tokens and Latency, ROI Simulator, and Method sheets, ephemeral in-memory scenario sliders, and automatic degradation to the labelled standalone sample pack if Project 10 bundles are unreachable.</desc>
 <style>
 @font-face{font-family:"Big Shoulders";font-weight:500 900;src:url(../web/vendor/field-kit-design/fonts/big-shoulders-display-var.woff2) format("woff2")}
 @font-face{font-family:"Barlow";font-weight:400;src:url(../web/vendor/field-kit-design/fonts/barlow-400.woff2) format("woff2")}
@@ -9,7 +9,7 @@
 .bg{fill:#f3f3f0}
 .grid{stroke:rgba(21,26,24,.05);stroke-width:1}
 .lane{font:800 21px "Big Shoulders","Arial Narrow",sans-serif;fill:#151a18;letter-spacing:.02em}
-.lsub{font:400 10.5px "Martian Mono",ui-monospace,monospace;fill:#4a5550;letter-spacing:.02em}
+.lsub{font:400 8.5px "Martian Mono",ui-monospace,monospace;fill:#4a5550}
 .box{fill:#fff;stroke:#151a18;stroke-width:2}
 .box2{fill:#f8f9f5;stroke:#151a18;stroke-width:1.5}
 .hold{fill:#fbe9a8;stroke:#151a18;stroke-width:2}
@@ -20,14 +20,14 @@
 .bhw{font:800 16.5px "Big Shoulders","Arial Narrow",sans-serif;fill:#ffffff;letter-spacing:.02em}
 .t{font:400 12.8px "Barlow",system-ui,sans-serif;fill:#151a18}
 .tw{font:400 12.8px "Barlow",system-ui,sans-serif;fill:#e4ece7}
-.m{font:400 10.3px "Martian Mono",ui-monospace,monospace;fill:#2b322f}
-.mw{font:400 10.3px "Martian Mono",ui-monospace,monospace;fill:#cfe0d6}
+.m{font:400 8.6px "Martian Mono",ui-monospace,monospace;fill:#2b322f}
+.mw{font:400 8.6px "Martian Mono",ui-monospace,monospace;fill:#cfe0d6}
 .ar{fill:none;stroke:#151a18;stroke-width:1.8;marker-end:url(#h)}
 .arg{fill:none;stroke:#1e4a3a;stroke-width:2.4;marker-end:url(#hg)}
 .ard{fill:none;stroke:#5f4700;stroke-width:1.8;stroke-dasharray:6 4;marker-end:url(#hh)}
 .n{fill:#fff;stroke:#151a18;stroke-width:2}
 .nt{font:600 12px "Martian Mono",ui-monospace,monospace;fill:#151a18}
-.cap{font:400 11px "Martian Mono",ui-monospace,monospace;fill:#4a5550}
+.cap{font:400 9.6px "Martian Mono",ui-monospace,monospace;fill:#4a5550}
 .tb{fill:#fff;stroke:#151a18;stroke-width:1.5}
 .tbk{font:500 8.5px "Martian Mono",ui-monospace,monospace;fill:#4a5550;letter-spacing:.1em}
 .tbv{font:600 12px "Barlow",system-ui,sans-serif;fill:#151a18}
@@ -74,8 +74,8 @@
 <text class="m" x="40" y="615">used when cloned standalone or #10 URLs unreachable</text>
 
 <circle class="n" cx="430" cy="36" r="14"/><text class="nt" x="430" y="40" text-anchor="middle">2</text>
-<text class="lane" x="454" y="43">BUILD &amp; CI · AI-FINOPS PYTHON CLI</text>
-<text class="lsub" x="416" y="66">offline &amp; GitHub Actions · no GPU · no network</text>
+<text class="lane" x="454" y="43">BUILD &amp; VERIFY · AI-FINOPS PYTHON CLI</text>
+<text class="lsub" x="416" y="66">offline local verify · no GPU · no network</text>
 
 <rect class="box" x="416" y="84" width="352" height="104"/>
 <text class="bh" x="432" y="108">1 · FIELD-KIT RECORDED VERIFY</text>
@@ -108,10 +108,10 @@
 <path class="ar" d="M592 496 V520"/>
 
 <rect class="box2" x="416" y="522" width="352" height="108"/>
-<text class="bh" x="432" y="546">4 · VITE PRERENDER + FULLSTACK CI</text>
+<text class="bh" x="432" y="546">4 · VITE PRERENDER + OFFLINE VERIFY</text>
 <text class="t" x="432" y="567">prerenders static HTML tables from verified ledger</text>
-<text class="t" x="432" y="586">clean-clone CI job builds with zero sibling checkouts</text>
-<text class="m" x="432" y="608">40-hex Action SHAs · contents: read · tag clearance check</text>
+<text class="t" x="432" y="586">clean-clone scripts/verify.sh runs with zero siblings</text>
+<text class="m" x="432" y="608">pinned lockfiles · zero Actions · local walkthrough check</text>
 
 <circle class="n" cx="818" cy="36" r="14"/><text class="nt" x="818" y="40" text-anchor="middle">3</text>
 <text class="lane" x="842" y="43">SERVE · NGINX STATIC (NO DAEMON)</text>

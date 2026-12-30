@@ -38,7 +38,7 @@ Full specification in [`docs/architecture.md`](docs/architecture.md) and ADRs in
 - **D1 ([`001`](docs/adr/001-static-browser-app-and-offline-cli.md)):** Pure static TypeScript/Preact/Vite app + offline Python `ai-finops` CLI; zero host daemon.
 - **D2 ([`002`](docs/adr/002-standalone-clone-and-sample-fallback.md)):** Standalone clean-clone build, SHA-verified `#10` reader, and 24-ticket `field.example-run.v1` fallback.
 - **D3 ([`003`](docs/adr/003-three-tier-provenance-and-parametric-energy.md)):** Three-tier provenance (`measured`, `published_tariff`, `scenario_parameter`) and honest parametric energy (`payload.energy = []`).
-- **D4 ([`004`](docs/adr/004-eight-bucket-partition-and-controls.md)):** Mutually-exclusive 8-bucket operational partition (`N = 300` conserved) and six CI negative accounting controls.
+- **D4 ([`004`](docs/adr/004-eight-bucket-partition-and-controls.md)):** Mutually-exclusive 8-bucket operational partition (`N = 300` conserved) and six offline negative accounting controls.
 - **D5 ([`005`](docs/adr/005-pinned-cloud-tariff-schedule.md)):** Versioned `2026-12-21` cloud-API list-price tariff schedule (`tariffs/cloud-pricing.v1.json`).
 - **D6 ([`006`](docs/adr/006-sse-token-and-duration-conservation.md)):** Exact sub-step SSE token and monotonic nanosecond duration conservation across all `3,006` responses.
 - **D7 ([`007`](docs/adr/007-offline-verification-and-webcrypto.md)):** One-command offline `ai-finops verify --strict`, 50-scenario Python↔TS golden parity, and browser WebCrypto SHA-256 checks.

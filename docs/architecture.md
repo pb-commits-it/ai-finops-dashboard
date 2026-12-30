@@ -14,13 +14,13 @@ Raw model-card or cloud-API token prices (`$/1M tokens`) mislead support-desk bu
 `ai-finops-dashboard` makes this unit-economics accounting inspectable, interactive, and byte-reproducible from verified logs:
 
 - **Route:** Built to be served as static files at `/support/ai-finops-dashboard/` ([`001`](adr/001-static-browser-app-and-offline-cli.md); not deployed yet — local walkthrough serves static files only and returns HTTP `404` on `/api/*`).
-- **Runtime model:** Pure static browser application (TypeScript, Preact, Vite) + offline/CI Python compiler and verifier (`ai-finops`). **No application daemon, no Unix socket, no SQLite database, no session cookie, and zero dedicated RSS on the host.**
+- **Runtime model:** Pure static browser application (TypeScript, Preact, Vite) + offline Python compiler and verifier (`ai-finops`). **No application daemon, no Unix socket, no SQLite database, no session cookie, and zero dedicated RSS on the host.**
 - **Standalone & fallback contract ([`002`](adr/002-standalone-clone-and-sample-fallback.md)):** Consumes Project 10's content-addressed `field.recorded-run.v1` bundles by SHA-256 when reachable, ships compiled SHA-bound FinOps projections, and ships its own deterministic `field.example-run.v1` synthetic sample logs (`samples/finops-sample-v1/`) so a standalone `git clone` builds, verifies, tests, and renders with zero sibling repositories.
 - **Labels ([`008`](adr/008-prerendered-sheets-and-ephemeral-simulator.md)):** Every view, narrow mobile viewport, and fallback state carries **Demo · fictional client** and **Synthetic data**, plus **Recorded model run** on Project 10 data or **Sample data · not a model run** on the `field.example-run.v1` fallback pack.
 
 ## 2. Static browser app + offline Python `ai-finops` CLI (`D1`)
 
-Adding a Python server daemon for stateless arithmetic over 300 immutable ticket records would introduce unnecessary host daemon memory, SQLite state, and session/cookie surface where zero visitor mutation exists. Keeping the compiler, conservation checks, and negative accounting controls in an offline Python CLI (`ai-finops`) and running the interactive calculator in TypeScript/Preact gives exact parity (verified across 50 shared golden test vectors in CI) at zero server memory cost ([`001`](adr/001-static-browser-app-and-offline-cli.md)).
+Adding a Python server daemon for stateless arithmetic over 300 immutable ticket records would introduce unnecessary host daemon memory, SQLite state, and session/cookie surface where zero visitor mutation exists. Keeping the compiler, conservation checks, and negative accounting controls in an offline Python CLI (`ai-finops`) and running the interactive calculator in TypeScript/Preact gives exact parity (verified across 50 shared golden test vectors offline via `scripts/verify.sh`) at zero server memory cost ([`001`](adr/001-static-browser-app-and-offline-cli.md)).
 
 ## 3. Data flow, inputs, and standalone fallback (`D2`)
 

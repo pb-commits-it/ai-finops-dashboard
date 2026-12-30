@@ -12,4 +12,4 @@ Project 10's recorded bundles capture exact streamed SSE `usage` token counts an
 
 ## Consequences
 
-- Negative accounting controls fail CI immediately if any code path labels parametric energy as `measured` when `payload.energy == []`.
+- Negative accounting controls fail `scripts/verify.sh` immediately if any code path labels parametric energy as `measured` when `payload.energy == []`.

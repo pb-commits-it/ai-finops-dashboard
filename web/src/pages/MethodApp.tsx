@@ -156,8 +156,8 @@ export function MethodView(props: { bundle: DashboardBundle }) {
             <div class="sec-body">
               <p>
                 No server daemon runs on the public host. Compilation happens
-                offline and in CI; the browser re-checks SHA-256 digests with
-                WebCrypto before hydrating JSON.
+                offline via local verification; the browser re-checks SHA-256
+                digests with WebCrypto before hydrating JSON.
               </p>
               <ol class="flow">
                 <li>
@@ -185,8 +185,8 @@ export function MethodView(props: { bundle: DashboardBundle }) {
                 <li>
                   <b>4 · Golden parity</b>
                   <span>
-                    CI proves <code>accounting.py</code> and browser{' '}
-                    <code>accounting.ts</code> match across 50 parameter
+                    Offline parity checks prove <code>accounting.py</code> and
+                    browser <code>accounting.ts</code> match across 50 parameter
                     vectors.
                   </span>
                 </li>

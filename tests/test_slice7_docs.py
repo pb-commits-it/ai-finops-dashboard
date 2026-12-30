@@ -53,6 +53,7 @@ def test_readme_and_case_study_match_compiled_ledger() -> None:
         "Decoded fastest",
         "saving $92,925",
         "five CI negative controls",
+        "five offline negative controls",
         "Project 7's `1.5 min` approval gate",
         "Project 7's 1.5 min approval gate",
     ]
@@ -77,7 +78,7 @@ def test_readme_and_case_study_match_compiled_ledger() -> None:
     assert "engine throughput" in case_study.lower()
     assert f"`{q14['tokens_per_second']}` on `Qwen3-14B`" in case_study
     assert f"`{nemo['tokens_per_second']}` on `Mistral-Nemo-Instruct-2407`" in case_study
-    assert "six CI negative controls" in case_study
+    assert "six offline negative controls" in case_study
     assert "### Scenario" in case_study
     assert (
         "scenario at 100 synthetic tickets/day: $175,200/yr human-only vs $82,275/yr modelled"
@@ -103,4 +104,36 @@ def test_lowercase_hardware_phrase_across_public_files() -> None:
             window = txt[start : m.end()]
             assert "one 12 GB RTX 5070" in window, (
                 f"Non-canonical RTX 5070 phrasing in {p}: {window!r}"
+            )
+
+
+def test_no_hosted_ci_copy_in_public_docs_and_method_ui() -> None:
+    hosted_ci_phrases = [
+        "GitHub Actions",
+        "in CI",
+        "offline/CI",
+        "CI pipelines",
+        "CI negative controls",
+        "CI negative accounting controls",
+        "CI job",
+        "FULLSTACK CI",
+        "fail CI",
+        "CI build",
+        "and CI",
+        "CI proves",
+        "BUILD &amp; CI",
+    ]
+    targets = [
+        ROOT / "README.md",
+        ROOT / "docs/architecture.md",
+        ROOT / "docs/case-study-draft.md",
+        ROOT / "docs/architecture.svg",
+        *sorted((ROOT / "docs/adr").glob("*.md")),
+        ROOT / "web/src/pages/MethodApp.tsx",
+    ]
+    for path in targets:
+        text = path.read_text(encoding="utf-8")
+        for phrase in hosted_ci_phrases:
+            assert phrase not in text, (
+                f"{path.relative_to(ROOT)} contains hosted-CI phrase {phrase!r}"
             )
